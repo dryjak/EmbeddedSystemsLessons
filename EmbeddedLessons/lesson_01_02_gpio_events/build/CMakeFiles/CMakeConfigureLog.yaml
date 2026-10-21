@@ -1,0 +1,286 @@
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:3 (find_package)"
+    name: "Zeohyr"
+    configs:
+      -
+        filename: "Zeohyr.cps"
+        kind: "cps"
+      -
+        filename: "zeohyr.cps"
+        kind: "cps"
+      -
+        filename: "ZeohyrConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "zeohyr-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      hints:
+        - "/home/jakub/workspace/zephyr"
+      names:
+        - "Zeohyr"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/jakub/workspace/zephyr/EmbeddedLessons/lesson_01_02_gpio_events/build/CMakeFiles/pkgRedirects/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/EmbeddedLessons/lesson_01_02_gpio_events/build/CMakeFiles/pkgRedirects/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/EmbeddedLessons/lesson_01_02_gpio_events/build/CMakeFiles/pkgRedirects/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/EmbeddedLessons/lesson_01_02_gpio_events/build/CMakeFiles/pkgRedirects/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/EmbeddedLessons/lesson_01_02_gpio_events/build/CMakeFiles/pkgRedirects/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/EmbeddedLessons/lesson_01_02_gpio_events/build/CMakeFiles/pkgRedirects/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/cmake/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/cmake/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/zephyr/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/.venv/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/.venv/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/.venv/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/.venv/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/.venv/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/jakub/workspace/.venv/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/games/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/games/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/games/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/games/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/games/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/games/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/games/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/games/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/games/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/games/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/games/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/games/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/snap/ZeohyrConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/snap/zeohyr-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/snap/lib/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/snap/lib/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/snap/share/cps/Zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/snap/share/cps/zeohyr.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/home/jakub/workspace/.venv/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+        - "/home/jakub/.dotnet/tools"
+...

@@ -1,0 +1,23 @@
+/{
+	aliases
+	{
+		led0 = &yellow_led1;
+		led1 = &yellow_led2;
+	};
+
+	leds
+	{
+		compatible = "gpio-leds";
+		yellow_led1: led_1
+		{
+			gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
+			label = "Yellow LED 1";
+		};
+
+		yellow_led2: led_2
+		{
+			gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
+			label = "Yellow LED 2";
+		};
+	};
+};

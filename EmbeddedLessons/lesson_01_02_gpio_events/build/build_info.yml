@@ -1,0 +1,4 @@
+west:
+  command: /home/jakub/workspace/.venv/bin/west build
+  topdir: /home/jakub/workspace
+  version: 1.5.0
