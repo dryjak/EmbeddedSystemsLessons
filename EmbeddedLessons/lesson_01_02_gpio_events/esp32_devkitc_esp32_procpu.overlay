@@ -3,6 +3,7 @@
 	{
 		led0 = &yellow_led1;
 		led1 = &yellow_led2;
+		sw0 = &button_left;
 	};
 
 	leds
@@ -18,6 +19,16 @@
 		{
 			gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
 			label = "Yellow LED 2";
+		};
+	};
+
+	buttons
+	{
+		compatible = "gpio-keys";
+		button_left: button_left
+		{
+			gpios = <&gpio0 16 GPIO_ACTIVE_LOW>;
+            label = "Left Button";
 		};
 	};
 };
