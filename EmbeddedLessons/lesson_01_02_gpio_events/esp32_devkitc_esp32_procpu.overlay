@@ -4,6 +4,7 @@
 		led0 = &yellow_led1;
 		led1 = &yellow_led2;
 		sw0 = &button_left;
+		sw1 = &button_right;
 	};
 
 	leds
@@ -28,6 +29,11 @@
 		button_left: button_left
 		{
 			gpios = <&gpio0 16 GPIO_ACTIVE_LOW>;
+            label = "Left Button";
+		};
+		button_right: button_right
+		{
+			gpios = <&gpio0 27 GPIO_ACTIVE_LOW>;
             label = "Left Button";
 		};
 	};
