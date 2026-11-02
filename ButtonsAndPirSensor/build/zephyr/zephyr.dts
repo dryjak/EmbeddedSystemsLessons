@@ -22,13 +22,15 @@
 
 	/* node '/aliases' defined in zephyr/dts/common/skeleton.dtsi:15 */
 	aliases {
-		uart-0 = &uart0;           /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:19 */
-		i2c-0 = &i2c0;             /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:20 */
-		sw0 = &button0;            /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:21 */
-		watchdog0 = &wdt0;         /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:22 */
-		yellowled = &yellow_led;   /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:3 */
-		redled = &red_led;         /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:4 */
-		buttonleft = &button_left; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:5 */
+		uart-0 = &uart0;             /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:19 */
+		i2c-0 = &i2c0;               /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:20 */
+		sw0 = &button0;              /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:21 */
+		watchdog0 = &wdt0;           /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:22 */
+		yellowled = &yellow_led;     /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:3 */
+		redled = &red_led;           /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:4 */
+		buttonleft = &button_left;   /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:5 */
+		buttonright = &button_right; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:6 */
+		pirsensor = &pir_sensor;     /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:7 */
 	};
 
 	/* node '/soc' defined in zephyr/dts/xtensa/xtensa.dtsi:10 */
@@ -966,8 +968,8 @@
 
 	/* node '/buttons' defined in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:25 */
 	buttons {
-		compatible = "gpio-keys";        /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:23 */
-		debounce-interval-ms = < 0x28 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:25 */
+		compatible = "gpio-keys";        /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:25 */
+		debounce-interval-ms = < 0x28 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:27 */
 
 		/* node '/buttons/button_0' defined in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:28 */
 		button0: button_0 {
@@ -976,27 +978,44 @@
 			zephyr,code = < 0xb >;       /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:31 */
 		};
 
-		/* node '/buttons/button1' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:26 */
+		/* node '/buttons/button1' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:28 */
 		button_left: button1 {
-			gpios = < &gpio1 0x1 0x11 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:27 */
-			label = "Button left";       /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:28 */
+			gpios = < &gpio1 0x1 0x11 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:29 */
+			label = "Button left";       /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:30 */
+		};
+
+		/* node '/buttons/button2' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:33 */
+		button_right: button2 {
+			gpios = < &gpio0 0x1b 0x11 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:34 */
+			label = "Button right";       /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:35 */
 		};
 	};
 
-	/* node '/leds' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:8 */
+	/* node '/leds' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:10 */
 	leds {
-		compatible = "gpio-leds"; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:9 */
+		compatible = "gpio-leds"; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:11 */
 
-		/* node '/leds/led1' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:11 */
+		/* node '/leds/led1' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:13 */
 		yellow_led: led1 {
-			gpios = < &gpio1 0x0 0x0 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:12 */
-			label = "Yellow LED";       /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:13 */
+			gpios = < &gpio1 0x0 0x0 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:14 */
+			label = "Yellow LED";       /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:15 */
 		};
 
-		/* node '/leds/led2' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:16 */
+		/* node '/leds/led2' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:18 */
 		red_led: led2 {
-			gpios = < &gpio0 0x19 0x0 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:17 */
-			label = "Red LED";           /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:18 */
+			gpios = < &gpio0 0x19 0x0 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:19 */
+			label = "Red LED";           /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:20 */
+		};
+	};
+
+	/* node '/pirsensors' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:38 */
+	pirsensors {
+		compatible = "gpio-keys"; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:39 */
+
+		/* node '/pirsensors/pirsensor1' defined in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:41 */
+		pir_sensor: pirsensor1 {
+			gpios = < &gpio0 0x1a 0x20 >; /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:42 */
+			label = "Pir sensor";         /* in LearningZephyr/ButtonsAndPirSensor/esp32_devkitc_esp32_procpu.overlay:43 */
 		};
 	};
 };

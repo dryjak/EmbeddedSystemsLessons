@@ -1037,6 +1037,8 @@
         yellowled = &yellow_led;
         redled = &red_led;
         buttonleft = &button_left;
+        buttonright = &button_right;
+        pirsensor = &pir_sensor;
     };
 
     leds {
@@ -1061,7 +1063,21 @@
             gpios = <&gpio1 1 ((1 << 4) | (1 << 0))>;
             label = "Button left";
         };
+
+        button_right: button2 {
+            gpios = <&gpio0 27 ((1 << 4) | (1 << 0))>;
+            label = "Button right";
+        };
     };
+    pirsensors {
+        compatible = "gpio-keys";
+
+        pir_sensor: pirsensor1 {
+            gpios = <&gpio0 26 ((1 << 5) |(0 << 0))>;
+            label = "Pir sensor";
+        };
+    };
+
 };
 # 0 "<command-line>" 2
 # 1 "/home/jakub/workspace/zephyr/misc/empty_file.c"
