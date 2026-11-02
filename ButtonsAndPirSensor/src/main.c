@@ -17,6 +17,10 @@ static const struct gpio_dt_spec button_right = GPIO_DT_SPEC_GET(BUTTON_RIGHT_NO
 #define PIR_SENSOR_NODE DT_ALIAS(pirsensor)
 static const struct gpio_dt_spec pir_sensor = GPIO_DT_SPEC_GET(PIR_SENSOR_NODE, gpios);
 
+//define timer
+static void alarm_timeout_handler(struct k_timer *timer_id);
+K_TIMER_DEFINE(alarm_timer, alarm_timeout_handler, NULL);
+
 static struct gpio_callback pir_sensor_cb_data;
 static struct gpio_callback button_left_cb_data;
 static struct gpio_callback button_right_cb_data;
@@ -107,27 +111,36 @@ static void button_left_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins)
 {
-    printk("Left button interrupt, alarm on\n");
     gpio_pin_set_dt(&led_red, 1);
     alarm = ALARM_ON;
-    printk("Left button pressed, Yellow LED on, Red LED off\n");
+    printk("Left button pressed\n");
+    printk("LED + buzzer on\n");
 }
 
 static void button_right_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins)
 {
-    printk("Right button interrupt, alarm on\n");
-    gpio_pin_set_dt(&led_red, 1);
+    gpio_pin_set_dt(&led_red, 0);
     alarm = ALARM_OFF;
-    printk("Right button pressed, Yellow LED off, Red LED on\n");
+    printk("Right button pressed\n");
+    printk("LED + buzzer off\n");
 }
 
 static void pir_sensor_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins)
 {
-    printk("Motion detected\n");
+    printk("Motion detected, alarm on\n");
     gpio_pin_set_dt(&led_red, 1);
     alarm = ALARM_ON;
+    k_timer_start(&alarm_timer, K_SECONDS(5), K_NO_WAIT);
+}
+
+static void alarm_timeout_handler(struct k_timer *timer_id)
+{
+    alarm = ALARM_OFF;
+    gpio_pin_set_dt(&led_red, 0);
+    //gpio_pin_set_dt(&buzzer, 0);
+    printk("Alarm timeout, alarm off\n");
 }

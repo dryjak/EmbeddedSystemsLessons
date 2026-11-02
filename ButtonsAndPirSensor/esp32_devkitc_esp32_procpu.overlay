@@ -5,6 +5,7 @@
         buttonleft = &button_left;
         buttonright = &button_right;
         pirsensor = &pir_sensor;
+        buzzer = &buzzer_pwm;
     };
 
     leds {
@@ -43,5 +44,7 @@
             label = "Pir sensor";
         };
     };
+
+
     
 };
