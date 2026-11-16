@@ -158,6 +158,9 @@ static void ControlThread(void *p1, void *p2, void *p3)
         {
         k_msgq_get(&app_msgq, &event, K_FOREVER);
 
+        int64_t latency = k_uptime_get() - event.timestamp_ms;
+        printk("Event latency: %lld ms\n", latency);
+
         switch (event.type) {
         case APP_EVENT_LEFT_BUTTON:
             printk("ARM/ALARM event\n");
