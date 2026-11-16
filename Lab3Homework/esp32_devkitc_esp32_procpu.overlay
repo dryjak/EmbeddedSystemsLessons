@@ -1,0 +1,49 @@
+/ {
+    aliases {
+        yellowled = &yellow_led;
+        redled = &red_led;
+        buttonleft = &button_left;
+        buttonright = &button_right;
+        pirsensor = &pir_sensor;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        yellow_led: led1 {
+            gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+            label = "Yellow LED";
+        };
+
+        red_led: led2 {
+            gpios = <&gpio0 25 GPIO_ACTIVE_HIGH>;
+            label = "Red LED";
+        };
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+
+        debounce-interval-ms = <40>;
+        button_left: button1 {
+            gpios = <&gpio1 1 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            label = "Button left";
+        };
+
+        button_right: button2 {
+            gpios = <&gpio0 27 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            label = "Button right";
+        };
+    };
+    pirsensors {
+        compatible = "gpio-keys";
+
+        pir_sensor: pirsensor1 {
+            gpios = <&gpio0 26 (GPIO_PULL_DOWN |GPIO_ACTIVE_HIGH)>;
+            label = "Pir sensor";
+        };
+    };
+
+
+    
+};
