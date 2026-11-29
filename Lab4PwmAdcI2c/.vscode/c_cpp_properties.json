@@ -1,0 +1,15 @@
+{
+    "configurations": [
+        {
+            "name": "Zephyr RTOS ESP32",
+            "compilerPath": "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc",
+            
+            /* Przywracamy uniwersalną ścieżkę LOKALNĄ dla projektu */
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+            
+            "cStandard": "c99",
+            "cppStandard": "c++17"
+        }
+    ],
+    "version": 4
+}
