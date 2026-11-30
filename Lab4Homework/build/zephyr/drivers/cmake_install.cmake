@@ -39,67 +39,72 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/firmware/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/firmware/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/interrupt_controller/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/interrupt_controller/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/misc/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/misc/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/pcie/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/pcie/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/usb/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/usb_c/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb_c/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/clock_control/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/clock_control/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/console/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/console/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/gpio/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/gpio/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/pinctrl/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/pinctrl/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/serial/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/pwm/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/timer/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/serial/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/timer/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/install_local_manifest.txt"
+  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

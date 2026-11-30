@@ -40,6 +40,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/drivers/usb/common/buf/install_local_manifest.txt"
+  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb/common/buf/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

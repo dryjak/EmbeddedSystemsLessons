@@ -48,27 +48,27 @@ events:
         CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
     candidates:
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/ZephyrBuildConfig.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/ZephyrBuildConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/zephyrbuild-config.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/zephyrbuild-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/ZephyrBuild.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/ZephyrBuild.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/zephyrbuild.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/zephyrbuild.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/ZephyrBuild.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/ZephyrBuild.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/zephyrbuild.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/zephyrbuild.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -317,7 +317,7 @@ events:
       names:
         - "ZephyrApp"
       search_paths:
-        - "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c"
+        - "/home/jakub/workspace/LearningZephyr/Lab4Homework"
       path_suffixes:
         - ""
       paths:
@@ -332,51 +332,51 @@ events:
         CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
     candidates:
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/ZephyrAppConfig.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/ZephyrAppConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/zephyrapp-config.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/zephyrapp-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/ZephyrApp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/ZephyrApp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/zephyrapp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/zephyrapp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/ZephyrApp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/ZephyrApp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/zephyrapp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/zephyrapp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/ZephyrAppConfig.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/ZephyrAppConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/zephyrapp-config.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/zephyrapp-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/lib/cps/ZephyrApp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/lib/cps/ZephyrApp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/lib/cps/zephyrapp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/lib/cps/zephyrapp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/share/cps/ZephyrApp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/share/cps/ZephyrApp.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/share/cps/zephyrapp.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/share/cps/zephyrapp.cps"
         mode: "cps"
         reason: "no_exist"
     found: null
@@ -456,27 +456,27 @@ events:
         CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
     candidates:
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/Zephyr-sdkConfig.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/Zephyr-sdkConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/zephyr-sdk-config.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/zephyr-sdk-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/Zephyr-sdk.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/Zephyr-sdk.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/zephyr-sdk.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/zephyr-sdk.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/Zephyr-sdk.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/Zephyr-sdk.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/zephyr-sdk.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/zephyr-sdk.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -1860,7 +1860,7 @@ events:
       - "CMakeLists.txt:3 (find_package)"
     message: |
       The target system is: Generic - 4.5.0 - xtensa
-      The host system is: Linux - 7.0.0-43-generic - x86_64
+      The host system is: Linux - 7.0.0-44-generic - x86_64
   -
     kind: "find-v1"
     backtrace:
@@ -2007,7 +2007,7 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
       
       The C compiler identification is GNU, found in:
-        /home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/4.4.4/CompilerIdC/a.out
+        /home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/4.4.4/CompilerIdC/a.out
       
   -
     kind: "find-v1"
@@ -2456,7 +2456,7 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
       The CXX compiler identification is GNU, found in:
-        /home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/4.4.4/CompilerIdCXX/a.out
+        /home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/4.4.4/CompilerIdCXX/a.out
       
   -
     kind: "find-v1"
@@ -3220,27 +3220,27 @@ events:
         CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
     candidates:
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/ZephyrConfig.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/ZephyrConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/zephyr-config.cmake"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/zephyr-config.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/Zephyr.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/Zephyr.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/lib/cps/zephyr.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/lib/cps/zephyr.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/Zephyr.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/Zephyr.cps"
         mode: "cps"
         reason: "no_exist"
       -
-        path: "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/CMakeFiles/pkgRedirects/share/cps/zephyr.cps"
+        path: "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/CMakeFiles/pkgRedirects/share/cps/zephyr.cps"
         mode: "cps"
         reason: "no_exist"
       -

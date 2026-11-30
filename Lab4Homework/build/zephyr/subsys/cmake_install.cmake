@@ -39,112 +39,112 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/authentication/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/authentication/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/canbus/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/canbus/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/debug/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/debug/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/fs/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/fs/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/gnss/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/gnss/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/instrumentation/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/instrumentation/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/ipc/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/ipc/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/kvss/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/kvss/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/logging/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/logging/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/mem_mgmt/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/mem_mgmt/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/mgmt/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/mgmt/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/pm/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/pm/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/pmci/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/pmci/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/portability/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/portability/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/random/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/random/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/sd/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/sd/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/stats/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/stats/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/storage/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/storage/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/testsuite/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/testsuite/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/tracing/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/tracing/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/usb/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/usb/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/install_local_manifest.txt"
+  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

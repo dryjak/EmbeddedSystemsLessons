@@ -1,7 +1,7 @@
 cmake:
   application:
-    configuration-dir: '/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c'
-    source-dir: '/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c'
+    configuration-dir: '/home/jakub/workspace/LearningZephyr/Lab4Homework'
+    source-dir: '/home/jakub/workspace/LearningZephyr/Lab4Homework'
   board:
     name: 'esp32_devkitc'
     path:
@@ -10,10 +10,11 @@ cmake:
     revision: ''
   devicetree:
     bindings-dirs:
+     - '/home/jakub/workspace/LearningZephyr/Lab4Homework/dts/bindings'
      - '/home/jakub/workspace/zephyr/dts/bindings'
     files:
      - '/home/jakub/workspace/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts'
-     - '/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/esp32_devkitc_esp32_procpu.overlay'
+     - '/home/jakub/workspace/LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay'
     include-dirs:
      - '/home/jakub/workspace/modules/hal/ambiq/dts'
      - '/home/jakub/workspace/modules/hal/atmel/include'
@@ -27,6 +28,7 @@ cmake:
      - '/home/jakub/workspace/modules/hal/nxp/dts'
      - '/home/jakub/workspace/modules/hal/stm32/dts'
      - '/home/jakub/workspace/modules/hal/ti/dts'
+     - '/home/jakub/workspace/LearningZephyr/Lab4Homework/dts'
      - '/home/jakub/workspace/zephyr/include'
      - '/home/jakub/workspace/zephyr/include/zephyr'
      - '/home/jakub/workspace/zephyr/dts/common'
@@ -43,13 +45,13 @@ cmake:
      - '/home/jakub/workspace/zephyr/dts/arc'
      - '/home/jakub/workspace/zephyr/dts'
     user-files:
-     - '/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/esp32_devkitc_esp32_procpu.overlay'
+     - '/home/jakub/workspace/LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay'
   kconfig:
     files:
      - '/home/jakub/workspace/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu_defconfig'
-     - '/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/prj.conf'
+     - '/home/jakub/workspace/LearningZephyr/Lab4Homework/prj.conf'
     user-files:
-     - '/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/prj.conf'
+     - '/home/jakub/workspace/LearningZephyr/Lab4Homework/prj.conf'
   toolchain:
     name: 'zephyr'
     path: '/home/jakub/zephyr-sdk-1.0.1'

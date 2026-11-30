@@ -68,3 +68,4 @@
 /home/jakub/workspace/zephyr/dts/bindings/clock/clock-controller.yaml
 /home/jakub/workspace/zephyr/dts/bindings/input/gpio-keys.yaml
 /home/jakub/workspace/zephyr/dts/bindings/led/gpio-leds.yaml
+/home/jakub/workspace/LearningZephyr/Lab4Homework/dts/bindings/pwm-servo.yaml

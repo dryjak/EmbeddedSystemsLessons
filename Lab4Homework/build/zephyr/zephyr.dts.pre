@@ -1031,7 +1031,7 @@
  status = "okay";
 };
 # 0 "<command-line>" 2
-# 1 "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/esp32_devkitc_esp32_procpu.overlay" 1
+# 1 "/home/jakub/workspace/LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay" 1
 
 
 / {
@@ -1043,13 +1043,15 @@
         pirsensor = &pir_sensor;
         fancontrol = &fan0;
         windowservo = &servo;
+        my-adc = &adc1;
+        my-adc-channel = &adc1_ch6;
     };
 
     leds {
         compatible = "gpio-leds";
 
         yellow_led: led1 {
-            gpios = <&gpio0 12 (0 << 0)>;
+            gpios = <&gpio1 0 (0 << 0)>;
             label = "Yellow LED";
         };
 
@@ -1073,7 +1075,7 @@
 
         debounce-interval-ms = <40>;
         button_left: button1 {
-            gpios = <&gpio0 16 ((1 << 4) | (1 << 0))>;
+            gpios = <&gpio1 1 ((1 << 4) | (1 << 0))>;
             label = "Button left";
         };
 
@@ -1086,19 +1088,21 @@
         compatible = "gpio-keys";
 
         pir_sensor: pirsensor1 {
-            gpios = <&gpio0 14 ((1 << 5) |(0 << 0))>;
+            gpios = <&gpio0 26 ((1 << 5) |(0 << 0))>;
             label = "Pir sensor";
         };
     };
-
     servo: servo {
         compatible = "pwm-servo";
         pwms = <&mcpwm0 0 (((20) * 1000UL) * 1000UL) (0 << 0)>;
-        min-pulse = <((700) * 1000UL)>;
-        max-pulse = <((2500) * 1000UL)>;
+        min-pulse = <((1000) * 1000UL)>;
+        max-pulse = <((2000) * 1000UL)>;
     };
 
+
 };
+
+
 
 &pinctrl {
  mcpwm0_servo: mcpwm0_servo {
@@ -1115,6 +1119,22 @@
         prescale = <0>;
         prescale-timer0 = <255>;
         status = "okay";
+};
+
+
+&adc1{
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    adc1_ch6: channel@6{
+        reg = <6>;
+        zephyr,gain = "ADC_GAIN_1_4";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,vref-mv = <3894>;
+        zephyr,acquisition-time = <0>;
+        zephyr,resolution = <12>;
+    };
 };
 # 0 "<command-line>" 2
 # 1 "/home/jakub/workspace/zephyr/misc/empty_file.c"

@@ -39,12 +39,12 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/usb/common/cmake_install.cmake")
+  include("/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/usb/common/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/zephyr/subsys/usb/install_local_manifest.txt"
+  file(WRITE "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/subsys/usb/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

@@ -1,12 +1,23 @@
 [
   [
+    "CONFIG_DT_HAS_ESPRESSIF_ESP32_ADC_ENABLED",
+    "n",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
+      3253
+    ]
+  ],
+  [
     "CONFIG_DT_HAS_ESPRESSIF_ESP32_AES_ENABLED",
     "n",
     "bool",
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3258
     ]
   ],
@@ -17,7 +28,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3268
     ]
   ],
@@ -28,7 +39,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3273
     ]
   ],
@@ -39,7 +50,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3293
     ]
   ],
@@ -50,7 +61,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3303
     ]
   ],
@@ -61,7 +72,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3308
     ]
   ],
@@ -72,7 +83,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3323
     ]
   ],
@@ -83,7 +94,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3363
     ]
   ],
@@ -94,7 +105,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3373
     ]
   ],
@@ -105,7 +116,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3383
     ]
   ],
@@ -116,7 +127,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3403
     ]
   ],
@@ -127,7 +138,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3413
     ]
   ],
@@ -138,7 +149,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3418
     ]
   ],
@@ -149,7 +160,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3443
     ]
   ],
@@ -160,7 +171,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3458
     ]
   ],
@@ -171,7 +182,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3478
     ]
   ],
@@ -182,7 +193,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3483
     ]
   ],
@@ -193,7 +204,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3503
     ]
   ],
@@ -204,7 +215,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3858
     ]
   ],
@@ -215,7 +226,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       3863
     ]
   ],
@@ -226,8 +237,19 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
       7198
+    ]
+  ],
+  [
+    "CONFIG_DT_HAS_PWM_SERVO_ENABLED",
+    "n",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
+      11258
     ]
   ],
   [
@@ -237,8 +259,8 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
-      14718
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
+      14723
     ]
   ],
   [
@@ -248,8 +270,8 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
-      19398
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
+      19403
     ]
   ],
   [
@@ -259,8 +281,8 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
-      19443
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
+      19448
     ]
   ],
   [
@@ -270,8 +292,8 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.dts",
-      19593
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.dts",
+      19598
     ]
   ],
   [
@@ -1201,7 +1223,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       5
     ]
   ],
@@ -1212,7 +1234,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       11
     ]
   ],
@@ -1223,7 +1245,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       17
     ]
   ],
@@ -1242,7 +1264,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       23
     ]
   ],
@@ -1253,7 +1275,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       29
     ]
   ],
@@ -1264,7 +1286,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       35
     ]
   ],
@@ -1275,7 +1297,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       41
     ]
   ],
@@ -1286,7 +1308,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       45
     ]
   ],
@@ -1297,7 +1319,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       50
     ]
   ],
@@ -1308,7 +1330,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       59
     ]
   ],
@@ -1319,7 +1341,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       63
     ]
   ],
@@ -1330,7 +1352,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       68
     ]
   ],
@@ -3791,7 +3813,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       77
     ]
   ],
@@ -3802,7 +3824,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       82
     ]
   ],
@@ -3821,7 +3843,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       88
     ]
   ],
@@ -3832,7 +3854,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       94
     ]
   ],
@@ -3843,7 +3865,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       100
     ]
   ],
@@ -3862,7 +3884,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       109
     ]
   ],
@@ -3873,7 +3895,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       113
     ]
   ],
@@ -3884,7 +3906,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       121
     ]
   ],
@@ -3895,7 +3917,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       128
     ]
   ],
@@ -3906,7 +3928,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       133
     ]
   ],
@@ -3933,7 +3955,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       140
     ]
   ],
@@ -3944,7 +3966,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       143
     ]
   ],
@@ -3955,7 +3977,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       148
     ]
   ],
@@ -3966,7 +3988,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       155
     ]
   ],
@@ -3977,7 +3999,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       163
     ]
   ],
@@ -3988,7 +4010,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       169
     ]
   ],
@@ -3999,7 +4021,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       178
     ]
   ],
@@ -4010,7 +4032,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       187
     ]
   ],
@@ -4021,7 +4043,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       194
     ]
   ],
@@ -4032,7 +4054,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       202
     ]
   ],
@@ -4051,7 +4073,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       208
     ]
   ],
@@ -4062,7 +4084,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       212
     ]
   ],
@@ -4073,7 +4095,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       217
     ]
   ],
@@ -4084,7 +4106,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       221
     ]
   ],
@@ -4095,7 +4117,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       224
     ]
   ],
@@ -4114,7 +4136,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       229
     ]
   ],
@@ -4125,7 +4147,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       235
     ]
   ],
@@ -4136,7 +4158,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       239
     ]
   ],
@@ -4147,7 +4169,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       242
     ]
   ],
@@ -4158,7 +4180,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       247
     ]
   ],
@@ -4177,7 +4199,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       253
     ]
   ],
@@ -4188,7 +4210,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       259
     ]
   ],
@@ -4199,7 +4221,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       265
     ]
   ],
@@ -4218,7 +4240,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       271
     ]
   ],
@@ -4229,7 +4251,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       277
     ]
   ],
@@ -4270,7 +4292,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       281
     ]
   ],
@@ -4281,7 +4303,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       284
     ]
   ],
@@ -4292,7 +4314,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       287
     ]
   ],
@@ -4303,7 +4325,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       292
     ]
   ],
@@ -4322,7 +4344,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       298
     ]
   ],
@@ -4341,7 +4363,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       305
     ]
   ],
@@ -4360,7 +4382,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       310
     ]
   ],
@@ -4379,7 +4401,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       316
     ]
   ],
@@ -4398,7 +4420,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       322
     ]
   ],
@@ -4409,7 +4431,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       326
     ]
   ],
@@ -4420,7 +4442,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       329
     ]
   ],
@@ -4431,7 +4453,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       334
     ]
   ],
@@ -4442,7 +4464,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       338
     ]
   ],
@@ -4453,7 +4475,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       341
     ]
   ],
@@ -4464,7 +4486,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       344
     ]
   ],
@@ -4475,7 +4497,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       349
     ]
   ],
@@ -4494,7 +4516,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       355
     ]
   ],
@@ -4505,7 +4527,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       361
     ]
   ],
@@ -4516,7 +4538,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       367
     ]
   ],
@@ -4535,7 +4557,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       373
     ]
   ],
@@ -4546,7 +4568,7 @@
     "y",
     "default",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab4PwmAdcI2c/build/Kconfig/Kconfig.modules",
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/build/Kconfig/Kconfig.modules",
       377
     ]
   ],
@@ -7118,9 +7140,61 @@
     "CONFIG_PWM",
     "y",
     "bool",
+    "y",
+    "assign",
+    [
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/prj.conf",
+      3
+    ]
+  ],
+  [
+    "CONFIG_PWM_INIT_PRIORITY",
+    "y",
+    "int",
+    "50",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/pwm/Kconfig",
+      19
+    ]
+  ],
+  [
+    "CONFIG_PWM_CAPTURE",
+    "y",
+    "bool",
     null,
     "unset",
     null
+  ],
+  [
+    "CONFIG_PWM_EVENT",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
+  ],
+  [
+    "CONFIG_MCPWM_ESP32",
+    "y",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/pwm/Kconfig.esp32",
+      17
+    ]
+  ],
+  [
+    "CONFIG_PWM_TC_INIT_PRIORITY",
+    "y",
+    "int",
+    "50",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/pwm/Kconfig.sam0_tc",
+      15
+    ]
   ],
   [
     "CONFIG_RETAINED_MEM",
