@@ -1,5 +1,7 @@
 SECTION_PROLOGUE(device_api_area,,SUBALIGN(4))
 {
+	Z_LINK_ITERABLE(adc_driver_api);
+	PLACE_SYMBOL_HERE(_adc_driver_api_ext_end);
 	Z_LINK_ITERABLE(gpio_driver_api);
 	PLACE_SYMBOL_HERE(_gpio_driver_api_ext_end);
 	Z_LINK_ITERABLE(pwm_driver_api);
@@ -12,8 +14,6 @@ SECTION_PROLOGUE(device_api_area,,SUBALIGN(4))
 	PLACE_SYMBOL_HERE(_dmic_driver_api_ext_end);
 	Z_LINK_ITERABLE(crypto_driver_api);
 	PLACE_SYMBOL_HERE(_crypto_driver_api_ext_end);
-	Z_LINK_ITERABLE(adc_driver_api);
-	PLACE_SYMBOL_HERE(_adc_driver_api_ext_end);
 	Z_LINK_ITERABLE(auxdisplay_driver_api);
 	PLACE_SYMBOL_HERE(_auxdisplay_driver_api_ext_end);
 	Z_LINK_ITERABLE(bbram_driver_api);

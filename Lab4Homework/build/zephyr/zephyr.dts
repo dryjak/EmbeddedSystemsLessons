@@ -33,8 +33,8 @@
 		pirsensor = &pir_sensor;     /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:9 */
 		fancontrol = &fan0;          /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:10 */
 		windowservo = &servo;        /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:11 */
-		my-adc = &adc1;              /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:12 */
-		my-adc-channel = &adc1_ch6;  /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:13 */
+		my-adc = &adc0;              /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:12 */
+		my-adc-channel = &adc0_ch6;  /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:13 */
 	};
 
 	/* node '/soc' defined in zephyr/dts/xtensa/xtensa.dtsi:10 */
@@ -667,7 +667,19 @@
 			unit = < 0x1 >;                     /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:528 */
 			channel-count = < 0x8 >;            /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:529 */
 			#io-channel-cells = < 0x1 >;        /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:530 */
-			status = "disabled";                /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:531 */
+			status = "okay";                    /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:92 */
+			#address-cells = < 0x1 >;           /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:93 */
+			#size-cells = < 0x0 >;              /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:94 */
+
+			/* node '/soc/adc@3ff48800/channel@6' defined in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:96 */
+			adc0_ch6: channel@6 {
+				reg = < 0x6 >;                         /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:97 */
+				zephyr,gain = "ADC_GAIN_1_4";          /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:98 */
+				zephyr,reference = "ADC_REF_INTERNAL"; /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:99 */
+				zephyr,vref-mv = < 0xf36 >;            /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:100 */
+				zephyr,acquisition-time = < 0x0 >;     /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:101 */
+				zephyr,resolution = < 0xc >;           /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:102 */
+			};
 		};
 
 		/* node '/soc/adc@3ff48890' defined in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:534 */
@@ -678,19 +690,7 @@
 			unit = < 0x2 >;                     /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:538 */
 			channel-count = < 0xa >;            /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:539 */
 			#io-channel-cells = < 0x1 >;        /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:540 */
-			status = "okay";                    /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:92 */
-			#address-cells = < 0x1 >;           /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:93 */
-			#size-cells = < 0x0 >;              /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:94 */
-
-			/* node '/soc/adc@3ff48890/channel@6' defined in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:96 */
-			adc1_ch6: channel@6 {
-				reg = < 0x6 >;                         /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:97 */
-				zephyr,gain = "ADC_GAIN_1_4";          /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:98 */
-				zephyr,reference = "ADC_REF_INTERNAL"; /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:99 */
-				zephyr,vref-mv = < 0xf36 >;            /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:100 */
-				zephyr,acquisition-time = < 0x0 >;     /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:101 */
-				zephyr,resolution = < 0xc >;           /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:102 */
-			};
+			status = "disabled";                /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:541 */
 		};
 
 		/* node '/soc/sdhc@3ff68000' defined in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:544 */

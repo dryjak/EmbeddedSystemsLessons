@@ -14,6 +14,5 @@ void window_close(void);
 void door_open(void);
 void door_close(void);
 
-int steam_sensor_read_raw(void);
 
 #endif /* ACTUATORS_H */

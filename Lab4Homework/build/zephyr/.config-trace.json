@@ -313,6 +313,17 @@
     null
   ],
   [
+    "CONFIG_ADC_INIT_PRIORITY",
+    "y",
+    "int",
+    "50",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/adc/Kconfig",
+      80
+    ]
+  ],
+  [
     "CONFIG_MAIN_STACK_SIZE",
     "y",
     "int",
@@ -6410,9 +6421,66 @@
     "CONFIG_ADC",
     "y",
     "bool",
+    "y",
+    "assign",
+    [
+      "/home/jakub/workspace/LearningZephyr/Lab4Homework/prj.conf",
+      4
+    ]
+  ],
+  [
+    "CONFIG_ADC_ASYNC",
+    "y",
+    "bool",
     null,
     "unset",
     null
+  ],
+  [
+    "CONFIG_ADC_STREAM",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
+  ],
+  [
+    "CONFIG_ADC_DEFAULT_RTIO",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
+  ],
+  [
+    "CONFIG_ADC_ESP32",
+    "y",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/adc/Kconfig.esp32",
+      7
+    ]
+  ],
+  [
+    "CONFIG_ADC_ESP32_DMA",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
+  ],
+  [
+    "CONFIG_ADC_ESP32_CONVERSION_TIMEOUT_US",
+    "y",
+    "int",
+    "2000",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/adc/Kconfig.esp32",
+      22
+    ]
   ],
   [
     "CONFIG_AUDIO",

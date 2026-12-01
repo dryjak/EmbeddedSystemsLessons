@@ -1043,8 +1043,8 @@
         pirsensor = &pir_sensor;
         fancontrol = &fan0;
         windowservo = &servo;
-        my-adc = &adc1;
-        my-adc-channel = &adc1_ch6;
+        my-adc = &adc0;
+        my-adc-channel = &adc0_ch6;
     };
 
     leds {
@@ -1122,12 +1122,12 @@
 };
 
 
-&adc1{
+&adc0{
     status = "okay";
     #address-cells = <1>;
     #size-cells = <0>;
 
-    adc1_ch6: channel@6{
+    adc0_ch6: channel@6{
         reg = <6>;
         zephyr,gain = "ADC_GAIN_1_4";
         zephyr,reference = "ADC_REF_INTERNAL";

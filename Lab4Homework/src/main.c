@@ -61,6 +61,8 @@ volatile uint8_t ButtonRightFlag = 0;
 volatile uint8_t PIRSensorFlag = 0;
 volatile uint8_t AlarmFlag = 0;
 volatile uint8_t AlarmTimeoutFlag = 0;
+AnalogSensor_t AnalogData;
+
 
     enum app_event_type {
     APP_EVENT_LEFT_BUTTON,
@@ -199,6 +201,9 @@ static void ControlThread(void *p1, void *p2, void *p3)
             printk("ACK/OFF event\n");
             fan_set(false);
             window_close();
+            steam_sensor_read_raw(&AnalogData);
+            printk("Steam sensor raw value: %d, mv: %d\n", AnalogData.buf, AnalogData.val_mv);
+
             break;
 
         case APP_EVENT_MOTION:
@@ -232,8 +237,6 @@ static void send_event(enum app_event_type type)
 
     k_msgq_put(&app_msgq, &event, K_NO_WAIT);
 }
-
-
 
 
 int main(void)
@@ -285,6 +288,13 @@ int main(void)
         printk("Failed to initialize actuators\n");
         return 0;
     }
+
+    //initialize sensors
+    if (sensors_init(&AnalogData) != 0) {
+        printk("Failed to initialize sensors\n");
+        return 0;
+    }
+
     
     while(1)
     {

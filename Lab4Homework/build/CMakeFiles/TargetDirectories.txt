@@ -173,6 +173,9 @@
 /home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb/common/buf/CMakeFiles/rebuild_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb_c/CMakeFiles/edit_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb_c/CMakeFiles/rebuild_cache.dir
+/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/adc/CMakeFiles/drivers__adc.dir
+/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/adc/CMakeFiles/edit_cache.dir
+/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/adc/CMakeFiles/rebuild_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/clock_control/CMakeFiles/drivers__clock_control.dir
 /home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/clock_control/CMakeFiles/edit_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/clock_control/CMakeFiles/rebuild_cache.dir

@@ -66,6 +66,7 @@
 		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb/common/cmake_install.cmake",
 		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb/common/buf/cmake_install.cmake",
 		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/usb_c/cmake_install.cmake",
+		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/adc/cmake_install.cmake",
 		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/clock_control/cmake_install.cmake",
 		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/console/cmake_install.cmake",
 		"/home/jakub/workspace/LearningZephyr/Lab4Homework/build/zephyr/drivers/gpio/cmake_install.cmake",
