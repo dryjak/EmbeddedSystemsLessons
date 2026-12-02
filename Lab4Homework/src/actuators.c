@@ -77,14 +77,14 @@ int actuators_init(void)
 
 void window_open(void)
 {
-    if (servo_set_pulse(SERVO_MIN_PULSE_NS) == 0) {
+    if (servo_set_pulse(SERVO_MAX_PULSE_NS) == 0) {
         printk("Window OPEN (pulse: %u ns)\n", current_pulse_ns);
     }
 }
 
 void window_close(void)
 {
-    if (servo_set_pulse(SERVO_MAX_PULSE_NS) == 0) {
+    if (servo_set_pulse(SERVO_MIN_PULSE_NS) == 0) {
         printk("Window CLOSED (pulse: %u ns)\n", current_pulse_ns);
     }
 }

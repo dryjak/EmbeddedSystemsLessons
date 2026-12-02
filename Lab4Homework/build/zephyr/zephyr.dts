@@ -1012,8 +1012,8 @@
 
 		/* node '/buttons/button1' defined in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:43 */
 		button_left: button1 {
-			gpios = < &gpio1 0x1 0x11 >; /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:44 */
-			label = "Button left";       /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:45 */
+			gpios = < &gpio0 0x10 0x11 >; /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:44 */
+			label = "Button left";        /* in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:45 */
 		};
 
 		/* node '/buttons/button2' defined in LearningZephyr/Lab4Homework/esp32_devkitc_esp32_procpu.overlay:48 */

@@ -56,11 +56,6 @@ static enum alarm_state alarm = ALARM_OFF;
 #define LOGGER_PRIORITY   8
 
 //variables
-volatile uint8_t ButtonLeftFlag = 0;
-volatile uint8_t ButtonRightFlag = 0;
-volatile uint8_t PIRSensorFlag = 0;
-volatile uint8_t AlarmFlag = 0;
-volatile uint8_t AlarmTimeoutFlag = 0;
 AnalogSensor_t AnalogData;
 
 
@@ -68,6 +63,7 @@ AnalogSensor_t AnalogData;
     APP_EVENT_LEFT_BUTTON,
     APP_EVENT_RIGHT_BUTTON,
     APP_EVENT_MOTION,
+    APP_EVENT_RAIN,
     APP_EVENT_TIMEOUT,
 };
 
@@ -75,6 +71,19 @@ struct app_event {
     enum app_event_type type;
     int64_t timestamp_ms;
 };
+
+K_MSGQ_DEFINE(app_msgq, sizeof(struct app_event), 10, 4);
+
+
+static void send_event(enum app_event_type type)
+{
+    struct app_event event = {
+        .type = type,
+        .timestamp_ms = k_uptime_get(),
+    };
+
+    k_msgq_put(&app_msgq, &event, K_NO_WAIT);
+}
 
 
 //threads
@@ -87,6 +96,26 @@ static void HeartbeatThread(void *p1, void *p2, void *p3)
     }
 }
 
+static void RainThread(void *p1, void *p2, void *p3)
+{
+    while (1) {
+    if (steam_sensor_water_detected(&AnalogData)) {
+        send_event(APP_EVENT_RAIN);
+    }
+    else
+    {
+        alarm = ALARM_OFF;
+    }
+
+    k_sleep(K_MSEC(500));
+    }
+}
+K_THREAD_DEFINE(rain_tid, 
+    1024,
+    RainThread,
+    NULL, NULL, NULL,
+    7, 0, 0);
+
 K_THREAD_DEFINE(heartbeat_tid, 
     HEARTBEAT_STACK_SIZE,
     HeartbeatThread,
@@ -95,51 +124,26 @@ K_THREAD_DEFINE(heartbeat_tid,
 
 static void AlarmThread(void *p1, void *p2, void *p3)
 {
-    //TODO: I want to add buzzer that performs action:
-    //100ms on, 100 ms off, 100 ms on, 700ms off
-    //In order to do that could i just make somethiing like this :
-    //
-    // uint16_t buzzer_table[4] = {100, 100, 100, 700};
-    // uint8_t buzzer_action[4] = {1, 0, 1, 0};
-    // for(uint8_t i = 0; i < 4; i++)
-    // {
-    //     if(buzzer_action[i] == 1)
-    //     {
-    //         //turn buzzer on
-    //         k_sleep(buzzer_table[i]);
-    //     }
-    //     else
-    //     {
-    //         //turn buzzer off
-    //         ksleep(buzzer_table[i]);
-    //     }
-    // }
-    //is that idea correct?
-
-
-
-    //if alarm is on then toggle led fast
+    //if alarm is on then toggle led (led  = buzzer)
     while (1)
     {
-        //k_sem_take(&alarm_sem, K_FOREVER);
-
         if (alarm == ALARM_ON)
         {
             printk("Alarm thread activated\n");
-                for (int i = 0; i < 10; i++) 
-                {
-                    gpio_pin_toggle_dt(&led_red);
-                    //gpio_pin_toggle_dt(&buzzer);
-                    k_sleep(K_MSEC(250));
-                }
-            //TODO: add buzzer on
+            gpio_pin_set_dt(&led_red, 1);
+            k_sleep(K_MSEC(100));
+            gpio_pin_set_dt(&led_red, 0);
+            k_sleep(K_MSEC(100));
+            gpio_pin_set_dt(&led_red, 1);
+            k_sleep(K_MSEC(100));
+            gpio_pin_set_dt(&led_red, 0);
+            k_sleep(K_MSEC(700));
         }
         else
         {
         gpio_pin_set_dt(&led_red, 0);
         k_sleep(K_MSEC(250));
         }
-
     }
 }
 
@@ -164,6 +168,9 @@ static void LoggerThread(void *p1, void *p2, void *p3)
             printk("Alarm state: OFF\n");
         }
         printk("Uptime: %lld ms\n\n", k_uptime_get()  );
+        steam_sensor_read_raw(&AnalogData);
+        printk("Steam sensor raw value: %d, mv: %d\n", AnalogData.buf, AnalogData.val_mv);
+
         k_sleep(K_MSEC(2000));
 
     }
@@ -175,7 +182,6 @@ K_THREAD_DEFINE(logger_tid,
     NULL, NULL, NULL,
     LOGGER_PRIORITY, 0, 0);
 
-K_MSGQ_DEFINE(app_msgq, sizeof(struct app_event), 10, 4);
 
 
 static void ControlThread(void *p1, void *p2, void *p3)
@@ -191,27 +197,35 @@ static void ControlThread(void *p1, void *p2, void *p3)
 
         switch (event.type) {
         case APP_EVENT_LEFT_BUTTON:
+            alarm = ALARM_ON;
             printk("ARM/ALARM event\n");
             fan_set(true);
-            window_open();
+            window_close();
 
             break;
 
         case APP_EVENT_RIGHT_BUTTON:
+            alarm = ALARM_OFF;
             printk("ACK/OFF event\n");
             fan_set(false);
-            window_close();
-            steam_sensor_read_raw(&AnalogData);
-            printk("Steam sensor raw value: %d, mv: %d\n", AnalogData.buf, AnalogData.val_mv);
-
+            window_open();
+            
             break;
 
         case APP_EVENT_MOTION:
+            alarm = ALARM_ON;
             printk("MOTION event\n");
             break;
+
         case APP_EVENT_TIMEOUT:
-            AlarmTimeoutFlag = 0;
+            alarm = ALARM_OFF;
             printk("Alarm timeout, alarm off\n");
+            break;
+
+        case APP_EVENT_RAIN:
+            alarm = ALARM_ON;
+            printk("Rain detected\n");
+            window_close();
             break;
 
         default:
@@ -228,15 +242,7 @@ K_THREAD_DEFINE(control_tid,
 
 
 
-static void send_event(enum app_event_type type)
-{
-    struct app_event event = {
-        .type = type,
-        .timestamp_ms = k_uptime_get(),
-    };
 
-    k_msgq_put(&app_msgq, &event, K_NO_WAIT);
-}
 
 
 int main(void)
@@ -298,18 +304,6 @@ int main(void)
     
     while(1)
     {
-        // if(gpio_pin_get_dt(&button_left))
-        // {
-        //     gpio_pin_set_dt(&led_yellow, 1);
-        //     gpio_pin_set_dt(&led_red, 0);
-        //     printk("Left button pressed, Yellow LED on, Red LED off\n");
-        // }
-        // if(gpio_pin_get_dt(&button_right))
-        // {
-        //     gpio_pin_set_dt(&led_yellow, 0);
-        //     gpio_pin_set_dt(&led_red, 1);
-        //     printk("Right button pressed, Yellow LED off, Red LED on\n");
-        // }
         k_msleep(500);
     }
 }
@@ -320,9 +314,6 @@ static void button_left_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins)
 {
-    ButtonLeftFlag = 1;
-    //gpio_pin_set_dt(&led_red, 1);
-    alarm = ALARM_ON;
     send_event(APP_EVENT_LEFT_BUTTON);
     //printk("Left button pressed\n");
     //printk("LED + buzzer on\n");
@@ -332,9 +323,7 @@ static void button_right_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins)
 {
-    ButtonRightFlag = 1;
     gpio_pin_set_dt(&led_red, 0);
-    alarm = ALARM_OFF;
     send_event(APP_EVENT_RIGHT_BUTTON);
     //printk("Right button pressed\n");
     //printk("LED + buzzer off\n");
@@ -344,21 +333,14 @@ static void pir_sensor_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins)
 {
-    PIRSensorFlag = 1;
     //printk("Motion detected, alarm on\n");
-    //gpio_pin_set_dt(&led_red, 1);
-    alarm = ALARM_ON;
     send_event(APP_EVENT_MOTION);
     k_timer_start(&alarm_timer, K_SECONDS(5), K_NO_WAIT);
-    //k_sem_give(&alarm_sem);
 }
 
 static void alarm_timeout_handler(struct k_timer *timer_id)
 {
-    AlarmTimeoutFlag = 1;
-    alarm = ALARM_OFF;
     gpio_pin_set_dt(&led_red, 0);
-    //gpio_pin_set_dt(&buzzer, 0);
     send_event(APP_EVENT_TIMEOUT);
     //printk("Alarm timeout, alarm off\n");
 }

@@ -1075,7 +1075,7 @@
 
         debounce-interval-ms = <40>;
         button_left: button1 {
-            gpios = <&gpio1 1 ((1 << 4) | (1 << 0))>;
+            gpios = <&gpio0 16 ((1 << 4) | (1 << 0))>;
             label = "Button left";
         };
 

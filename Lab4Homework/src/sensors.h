@@ -17,5 +17,7 @@ typedef struct{
 
 int sensors_init(AnalogSensor_t *AnalogData);
 int steam_sensor_read_raw(AnalogSensor_t *AnalogData);
+bool steam_sensor_water_detected(AnalogSensor_t *AnalogData);
+
 
 #endif /* SENSORS_H */

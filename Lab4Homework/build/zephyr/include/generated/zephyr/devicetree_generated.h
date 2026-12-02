@@ -24,17 +24,17 @@
  *   13  /soc/gpio/gpio@3ff44000
  *   14  /actuators
  *   15  /actuators/fan0
- *   16  /soc/gpio/gpio@3ff44800
- *   17  /buttons
- *   18  /buttons/button1
- *   19  /buttons/button2
- *   20  /buttons/button_0
- *   21  /cpus
- *   22  /cpus/power-states
- *   23  /cpus/power-states/deep_sleep
- *   24  /cpus/power-states/light_sleep
- *   25  /cpus/cpu@0
- *   26  /cpus/cpu@1
+ *   16  /buttons
+ *   17  /buttons/button1
+ *   18  /buttons/button2
+ *   19  /buttons/button_0
+ *   20  /cpus
+ *   21  /cpus/power-states
+ *   22  /cpus/power-states/deep_sleep
+ *   23  /cpus/power-states/light_sleep
+ *   24  /cpus/cpu@0
+ *   25  /cpus/cpu@1
+ *   26  /soc/gpio/gpio@3ff44800
  *   27  /leds
  *   28  /leds/led1
  *   29  /leds/led2
@@ -194,8 +194,8 @@
 	10, /* /servo */ \
 	11, /* /wifi */ \
 	14, /* /actuators */ \
-	17, /* /buttons */ \
-	21, /* /cpus */ \
+	16, /* /buttons */ \
+	20, /* /cpus */ \
 	27, /* /leds */ \
 	55, /* /pirsensors */
 
@@ -1158,7 +1158,7 @@
 #define DT_N_S_soc_S_interrupt_controller_3ff00104_SUPPORTS_ORDS \
 	9, /* /soc/mcpwm@3ff5e000 */ \
 	13, /* /soc/gpio/gpio@3ff44000 */ \
-	16, /* /soc/gpio/gpio@3ff44800 */ \
+	26, /* /soc/gpio/gpio@3ff44800 */ \
 	59, /* /soc/can@3ff6b000 */ \
 	60, /* /soc/dac@3ff48800 */ \
 	62, /* /soc/i2c@3ff53000 */ \
@@ -1789,7 +1789,7 @@
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_soc_S_gpio_SUPPORTS_ORDS \
 	13, /* /soc/gpio/gpio@3ff44000 */ \
-	16, /* /soc/gpio/gpio@3ff44800 */
+	26, /* /soc/gpio/gpio@3ff44800 */
 #define DT_N_NODELABEL_DT_N_S_soc_S_gpio_IDX_0_C_TOKEN gpio
 
 /* Existence and alternate IDs: */
@@ -1931,9 +1931,10 @@
 #define DT_N_S_soc_S_gpio_S_gpio_3ff44000_SUPPORTS_ORDS \
 	14, /* /actuators */ \
 	15, /* /actuators/fan0 */ \
-	17, /* /buttons */ \
-	19, /* /buttons/button2 */ \
-	20, /* /buttons/button_0 */ \
+	16, /* /buttons */ \
+	17, /* /buttons/button1 */ \
+	18, /* /buttons/button2 */ \
+	19, /* /buttons/button_0 */ \
 	27, /* /leds */ \
 	29, /* /leds/led2 */ \
 	55, /* /pirsensors */ \
@@ -2324,194 +2325,6 @@
 #define DT_N_S_actuators_S_fan0_P_label_EXISTS 1
 
 /*
- * Devicetree node: /soc/gpio/gpio@3ff44800
- *
- * Node identifier: DT_N_S_soc_S_gpio_S_gpio_3ff44800
- *
- * Binding (compatible = espressif,esp32-gpio):
- *   $ZEPHYR_BASE/dts/bindings/gpio/espressif,esp32-gpio.yaml
- *
- * (Descriptions have moved to the Devicetree Bindings Index
- * in the documentation.)
- */
-
-/* Node's full path: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_PATH "/soc/gpio/gpio@3ff44800"
-
-/* Node's name with unit-address: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME "gpio@3ff44800"
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME_UNQUOTED gpio@3ff44800
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME_TOKEN gpio_3ff44800
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME_UPPER_TOKEN GPIO_3FF44800
-
-/* Node parent (/soc/gpio) identifier: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_PARENT DT_N_S_soc_S_gpio
-
-/* Node's index in its parent's list of children: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_CHILD_IDX 1
-
-/* Helpers for dealing with node labels: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_NODELABEL_NUM 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_NODELABEL(fn) fn(gpio1)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_NODELABEL_VARGS(fn, ...) fn(gpio1, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_ANCESTOR(fn) fn(DT_N_S_soc_S_gpio) fn(DT_N_S_soc) fn(DT_N)
-
-/* Helper macros for child nodes of this node. */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_CHILD_NUM 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_CHILD_NUM_STATUS_OKAY 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD(fn) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_SEP(fn, sep) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_VARGS(fn, ...) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_SEP_VARGS(fn, sep, ...) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY(fn) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY_SEP(fn, sep) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY_VARGS(fn, ...) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY_SEP_VARGS(fn, sep, ...) 
-
-/* Node's hash: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_HASH Nf49Zh0F2I6gqXbS8e4JanK_GQiu_1LwSKd4q1Fq6pk
-
-/* Node's dependency ordinal: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_ORD 16
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_ORD_STR_SORTABLE 00016
-
-/* Ordinals for what this node depends on directly: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REQUIRES_ORDS \
-	8, /* /soc/interrupt-controller@3ff00104 */ \
-	12, /* /soc/gpio */
-
-/* Ordinals for what depends directly on this node: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_SUPPORTS_ORDS \
-	17, /* /buttons */ \
-	18, /* /buttons/button1 */ \
-	27, /* /leds */ \
-	28, /* /leds/led1 */
-#define DT_N_NODELABEL_DT_N_S_soc_S_gpio_S_gpio_3ff44800_IDX_0_C_TOKEN gpio1
-
-/* Existence and alternate IDs: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_EXISTS 1
-#define DT_N_INST_1_espressif_esp32_gpio DT_N_S_soc_S_gpio_S_gpio_3ff44800
-#define DT_N_NODELABEL_gpio1             DT_N_S_soc_S_gpio_S_gpio_3ff44800
-
-/* Macros for properties that are special in the specification: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_NUM 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_IDX_0_VAL_ADDRESS 1072973824 /* 0x3ff44800 */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_IDX_0_VAL_SIZE 2048 /* 0x800 */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_RANGES_NUM 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_RANGE(fn) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_NUM_DMA_RANGES 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_DMA_RANGE(fn) 
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_NUM 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_irq 22
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_irq_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_priority 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_priority_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_flags 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_flags_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_CONTROLLER DT_N_S_soc_S_interrupt_controller_3ff00104
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_LEVEL 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_BINDING_COMPAT_TOKEN espressif_esp32_gpio
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_BINDING_COMPAT_UPPER_TOKEN ESPRESSIF_ESP32_GPIO
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_BINDING_COMPAT_UNQUOTED espressif,esp32-gpio
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_MATCHES_espressif_esp32_gpio 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_VENDOR_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_VENDOR_IDX_0 "Espressif Systems"
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_MODEL_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_MODEL_IDX_0 "esp32-gpio"
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_STATUS_okay 1
-
-/* Pin control (pinctrl-<i>, pinctrl-names) properties: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_PINCTRL_NUM 0
-
-/* Generic property macros: */
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg {1072973824 /* 0x3ff44800 */, 2048 /* 0x800 */}
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_0 1072973824
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_1_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_1 2048
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_controller 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_controller_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_ngpios 8
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_ngpios_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges {5 /* 0x5 */, 2 /* 0x2 */}
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_0 5
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_1_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_1 2
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0) \
-	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0) DT_DEBRACKET_INTERNAL sep \
-	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0, __VA_ARGS__) \
-	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0, __VA_ARGS__) DT_DEBRACKET_INTERNAL sep \
-	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_LEN 2
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status "okay"
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_STRING_UNQUOTED okay
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_STRING_TOKEN okay
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_STRING_UPPER_TOKEN OKAY
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0 "okay"
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0_ENUM_IDX 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0_ENUM_VAL_okay_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_ENUM_VAL_okay_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_LEN 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible {"espressif,esp32-gpio"}
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0 "espressif,esp32-gpio"
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_STRING_UNQUOTED espressif,esp32-gpio
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_STRING_TOKEN espressif_esp32_gpio
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_STRING_UPPER_TOKEN ESPRESSIF_ESP32_GPIO
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_LEN 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts {22 /* 0x16 */, 0 /* 0x0 */, 0 /* 0x0 */}
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_0 22
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_1_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_1 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_2_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_2 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent DT_N_S_soc_S_interrupt_controller_3ff00104
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_IDX_0 DT_N_S_soc_S_interrupt_controller_3ff00104
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_IDX_0_PH DT_N_S_soc_S_interrupt_controller_3ff00104
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_IDX_0_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0, __VA_ARGS__)
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_LEN 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_dma_coherent 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_dma_coherent_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_deferred_init 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_deferred_init_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_wakeup_source 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_wakeup_source_EXISTS 1
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_pm_device_runtime_auto 0
-#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_pm_device_runtime_auto_EXISTS 1
-
-/*
  * Devicetree node: /buttons
  *
  * Node identifier: DT_N_S_buttons
@@ -2560,20 +2373,19 @@
 #define DT_N_S_buttons_HASH 5PjIhtTrOdD7xh1YVA9zDmUgeKJd76iHjBCCBzXYfdo
 
 /* Node's dependency ordinal: */
-#define DT_N_S_buttons_ORD 17
-#define DT_N_S_buttons_ORD_STR_SORTABLE 00017
+#define DT_N_S_buttons_ORD 16
+#define DT_N_S_buttons_ORD_STR_SORTABLE 00016
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_buttons_REQUIRES_ORDS \
 	0, /* / */ \
-	13, /* /soc/gpio/gpio@3ff44000 */ \
-	16, /* /soc/gpio/gpio@3ff44800 */
+	13, /* /soc/gpio/gpio@3ff44000 */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_buttons_SUPPORTS_ORDS \
-	18, /* /buttons/button1 */ \
-	19, /* /buttons/button2 */ \
-	20, /* /buttons/button_0 */
+	17, /* /buttons/button1 */ \
+	18, /* /buttons/button2 */ \
+	19, /* /buttons/button_0 */
 
 /* Existence and alternate IDs: */
 #define DT_N_S_buttons_EXISTS 1
@@ -2687,13 +2499,13 @@
 #define DT_N_S_buttons_S_button1_HASH vNRG9xUhQPVO7o5l76HNf659hUC_r9pfX1z4AcNOWhc
 
 /* Node's dependency ordinal: */
-#define DT_N_S_buttons_S_button1_ORD 18
-#define DT_N_S_buttons_S_button1_ORD_STR_SORTABLE 00018
+#define DT_N_S_buttons_S_button1_ORD 17
+#define DT_N_S_buttons_S_button1_ORD_STR_SORTABLE 00017
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_buttons_S_button1_REQUIRES_ORDS \
-	16, /* /soc/gpio/gpio@3ff44800 */ \
-	17, /* /buttons */
+	13, /* /soc/gpio/gpio@3ff44000 */ \
+	16, /* /buttons */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_buttons_S_button1_SUPPORTS_ORDS /* nothing */
@@ -2723,8 +2535,8 @@
 
 /* Generic property macros: */
 #define DT_N_S_buttons_S_button1_P_gpios_IDX_0_EXISTS 1
-#define DT_N_S_buttons_S_button1_P_gpios_IDX_0_PH DT_N_S_soc_S_gpio_S_gpio_3ff44800
-#define DT_N_S_buttons_S_button1_P_gpios_IDX_0_VAL_pin 1
+#define DT_N_S_buttons_S_button1_P_gpios_IDX_0_PH DT_N_S_soc_S_gpio_S_gpio_3ff44000
+#define DT_N_S_buttons_S_button1_P_gpios_IDX_0_VAL_pin 16
 #define DT_N_S_buttons_S_button1_P_gpios_IDX_0_VAL_pin_EXISTS 1
 #define DT_N_S_buttons_S_button1_P_gpios_IDX_0_VAL_flags 17
 #define DT_N_S_buttons_S_button1_P_gpios_IDX_0_VAL_flags_EXISTS 1
@@ -2798,13 +2610,13 @@
 #define DT_N_S_buttons_S_button2_HASH SnnkLgK3YBfbismtUgwO4ejM1GJLb7XefZm42nUeekg
 
 /* Node's dependency ordinal: */
-#define DT_N_S_buttons_S_button2_ORD 19
-#define DT_N_S_buttons_S_button2_ORD_STR_SORTABLE 00019
+#define DT_N_S_buttons_S_button2_ORD 18
+#define DT_N_S_buttons_S_button2_ORD_STR_SORTABLE 00018
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_buttons_S_button2_REQUIRES_ORDS \
 	13, /* /soc/gpio/gpio@3ff44000 */ \
-	17, /* /buttons */
+	16, /* /buttons */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_buttons_S_button2_SUPPORTS_ORDS /* nothing */
@@ -2909,13 +2721,13 @@
 #define DT_N_S_buttons_S_button_0_HASH Dse5y6YeLZXYDvVJH_dSbYTpKqPf642pyShJZc0TmQ0
 
 /* Node's dependency ordinal: */
-#define DT_N_S_buttons_S_button_0_ORD 20
-#define DT_N_S_buttons_S_button_0_ORD_STR_SORTABLE 00020
+#define DT_N_S_buttons_S_button_0_ORD 19
+#define DT_N_S_buttons_S_button_0_ORD_STR_SORTABLE 00019
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_buttons_S_button_0_REQUIRES_ORDS \
 	13, /* /soc/gpio/gpio@3ff44000 */ \
-	17, /* /buttons */
+	16, /* /buttons */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_buttons_S_button_0_SUPPORTS_ORDS /* nothing */
@@ -3024,8 +2836,8 @@
 #define DT_N_S_cpus_HASH iL3XRGZVvvtpNJqKV0_jvtuXF7m6kgky4nI2ifizwdg
 
 /* Node's dependency ordinal: */
-#define DT_N_S_cpus_ORD 21
-#define DT_N_S_cpus_ORD_STR_SORTABLE 00021
+#define DT_N_S_cpus_ORD 20
+#define DT_N_S_cpus_ORD_STR_SORTABLE 00020
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_cpus_REQUIRES_ORDS \
@@ -3033,9 +2845,9 @@
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_cpus_SUPPORTS_ORDS \
-	22, /* /cpus/power-states */ \
-	25, /* /cpus/cpu@0 */ \
-	26, /* /cpus/cpu@1 */
+	21, /* /cpus/power-states */ \
+	24, /* /cpus/cpu@0 */ \
+	25, /* /cpus/cpu@1 */
 
 /* Existence and alternate IDs: */
 #define DT_N_S_cpus_EXISTS 1
@@ -3102,17 +2914,17 @@
 #define DT_N_S_cpus_S_power_states_HASH qMexuiO6C_SHOSQQCC_3by3odasm1z5VRx723zYLVgY
 
 /* Node's dependency ordinal: */
-#define DT_N_S_cpus_S_power_states_ORD 22
-#define DT_N_S_cpus_S_power_states_ORD_STR_SORTABLE 00022
+#define DT_N_S_cpus_S_power_states_ORD 21
+#define DT_N_S_cpus_S_power_states_ORD_STR_SORTABLE 00021
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_cpus_S_power_states_REQUIRES_ORDS \
-	21, /* /cpus */
+	20, /* /cpus */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_cpus_S_power_states_SUPPORTS_ORDS \
-	23, /* /cpus/power-states/deep_sleep */ \
-	24, /* /cpus/power-states/light_sleep */
+	22, /* /cpus/power-states/deep_sleep */ \
+	23, /* /cpus/power-states/light_sleep */
 
 /* Existence and alternate IDs: */
 #define DT_N_S_cpus_S_power_states_EXISTS 1
@@ -3185,16 +2997,16 @@
 #define DT_N_S_cpus_S_power_states_S_deep_sleep_HASH C7SKg2fWhdBJ3bgnNKxXYtXGHxBOLRajGXBHhDGlgA0
 
 /* Node's dependency ordinal: */
-#define DT_N_S_cpus_S_power_states_S_deep_sleep_ORD 23
-#define DT_N_S_cpus_S_power_states_S_deep_sleep_ORD_STR_SORTABLE 00023
+#define DT_N_S_cpus_S_power_states_S_deep_sleep_ORD 22
+#define DT_N_S_cpus_S_power_states_S_deep_sleep_ORD_STR_SORTABLE 00022
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_cpus_S_power_states_S_deep_sleep_REQUIRES_ORDS \
-	22, /* /cpus/power-states */
+	21, /* /cpus/power-states */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_cpus_S_power_states_S_deep_sleep_SUPPORTS_ORDS \
-	25, /* /cpus/cpu@0 */
+	24, /* /cpus/cpu@0 */
 #define DT_N_NODELABEL_DT_N_S_cpus_S_power_states_S_deep_sleep_IDX_0_C_TOKEN deep_sleep
 
 /* Existence and alternate IDs: */
@@ -3295,16 +3107,16 @@
 #define DT_N_S_cpus_S_power_states_S_light_sleep_HASH trFhKUS39giGuBIU4RugUjCmoAFGXREORn8cmi85czc
 
 /* Node's dependency ordinal: */
-#define DT_N_S_cpus_S_power_states_S_light_sleep_ORD 24
-#define DT_N_S_cpus_S_power_states_S_light_sleep_ORD_STR_SORTABLE 00024
+#define DT_N_S_cpus_S_power_states_S_light_sleep_ORD 23
+#define DT_N_S_cpus_S_power_states_S_light_sleep_ORD_STR_SORTABLE 00023
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_cpus_S_power_states_S_light_sleep_REQUIRES_ORDS \
-	22, /* /cpus/power-states */
+	21, /* /cpus/power-states */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_cpus_S_power_states_S_light_sleep_SUPPORTS_ORDS \
-	25, /* /cpus/cpu@0 */
+	24, /* /cpus/cpu@0 */
 #define DT_N_NODELABEL_DT_N_S_cpus_S_power_states_S_light_sleep_IDX_0_C_TOKEN light_sleep
 
 /* Existence and alternate IDs: */
@@ -3409,14 +3221,14 @@
 #define DT_N_S_cpus_S_cpu_0_HASH Su0JBbOtM0QIxe_1ka2Xvgw4rk1QaIlMIj8Rp_v4yVQ
 
 /* Node's dependency ordinal: */
-#define DT_N_S_cpus_S_cpu_0_ORD 25
-#define DT_N_S_cpus_S_cpu_0_ORD_STR_SORTABLE 00025
+#define DT_N_S_cpus_S_cpu_0_ORD 24
+#define DT_N_S_cpus_S_cpu_0_ORD_STR_SORTABLE 00024
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_cpus_S_cpu_0_REQUIRES_ORDS \
-	21, /* /cpus */ \
-	23, /* /cpus/power-states/deep_sleep */ \
-	24, /* /cpus/power-states/light_sleep */
+	20, /* /cpus */ \
+	22, /* /cpus/power-states/deep_sleep */ \
+	23, /* /cpus/power-states/light_sleep */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_cpus_S_cpu_0_SUPPORTS_ORDS /* nothing */
@@ -3573,12 +3385,12 @@
 #define DT_N_S_cpus_S_cpu_1_HASH 9JjWVNk3G1ibyc8ZwlqKxfoxH3N71yBfTFpYJTDe_oU
 
 /* Node's dependency ordinal: */
-#define DT_N_S_cpus_S_cpu_1_ORD 26
-#define DT_N_S_cpus_S_cpu_1_ORD_STR_SORTABLE 00026
+#define DT_N_S_cpus_S_cpu_1_ORD 25
+#define DT_N_S_cpus_S_cpu_1_ORD_STR_SORTABLE 00025
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_cpus_S_cpu_1_REQUIRES_ORDS \
-	21, /* /cpus */
+	20, /* /cpus */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_cpus_S_cpu_1_SUPPORTS_ORDS /* nothing */
@@ -3671,6 +3483,192 @@
 #define DT_N_S_cpus_S_cpu_1_P_zephyr_pm_device_runtime_auto_EXISTS 1
 
 /*
+ * Devicetree node: /soc/gpio/gpio@3ff44800
+ *
+ * Node identifier: DT_N_S_soc_S_gpio_S_gpio_3ff44800
+ *
+ * Binding (compatible = espressif,esp32-gpio):
+ *   $ZEPHYR_BASE/dts/bindings/gpio/espressif,esp32-gpio.yaml
+ *
+ * (Descriptions have moved to the Devicetree Bindings Index
+ * in the documentation.)
+ */
+
+/* Node's full path: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_PATH "/soc/gpio/gpio@3ff44800"
+
+/* Node's name with unit-address: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME "gpio@3ff44800"
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME_UNQUOTED gpio@3ff44800
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME_TOKEN gpio_3ff44800
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FULL_NAME_UPPER_TOKEN GPIO_3FF44800
+
+/* Node parent (/soc/gpio) identifier: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_PARENT DT_N_S_soc_S_gpio
+
+/* Node's index in its parent's list of children: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_CHILD_IDX 1
+
+/* Helpers for dealing with node labels: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_NODELABEL_NUM 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_NODELABEL(fn) fn(gpio1)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_NODELABEL_VARGS(fn, ...) fn(gpio1, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_ANCESTOR(fn) fn(DT_N_S_soc_S_gpio) fn(DT_N_S_soc) fn(DT_N)
+
+/* Helper macros for child nodes of this node. */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_CHILD_NUM 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_CHILD_NUM_STATUS_OKAY 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD(fn) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_SEP(fn, sep) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_VARGS(fn, ...) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_SEP_VARGS(fn, sep, ...) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY(fn) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY_SEP(fn, sep) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY_VARGS(fn, ...) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_CHILD_STATUS_OKAY_SEP_VARGS(fn, sep, ...) 
+
+/* Node's hash: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_HASH Nf49Zh0F2I6gqXbS8e4JanK_GQiu_1LwSKd4q1Fq6pk
+
+/* Node's dependency ordinal: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_ORD 26
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_ORD_STR_SORTABLE 00026
+
+/* Ordinals for what this node depends on directly: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REQUIRES_ORDS \
+	8, /* /soc/interrupt-controller@3ff00104 */ \
+	12, /* /soc/gpio */
+
+/* Ordinals for what depends directly on this node: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_SUPPORTS_ORDS \
+	27, /* /leds */ \
+	28, /* /leds/led1 */
+#define DT_N_NODELABEL_DT_N_S_soc_S_gpio_S_gpio_3ff44800_IDX_0_C_TOKEN gpio1
+
+/* Existence and alternate IDs: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_EXISTS 1
+#define DT_N_INST_1_espressif_esp32_gpio DT_N_S_soc_S_gpio_S_gpio_3ff44800
+#define DT_N_NODELABEL_gpio1             DT_N_S_soc_S_gpio_S_gpio_3ff44800
+
+/* Macros for properties that are special in the specification: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_NUM 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_IDX_0_VAL_ADDRESS 1072973824 /* 0x3ff44800 */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_REG_IDX_0_VAL_SIZE 2048 /* 0x800 */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_REG_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_RANGES_NUM 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_RANGE(fn) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_NUM_DMA_RANGES 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_FOREACH_DMA_RANGE(fn) 
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_NUM 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_irq 22
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_irq_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_priority 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_priority_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_flags 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_VAL_flags_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_IDX_0_CONTROLLER DT_N_S_soc_S_interrupt_controller_3ff00104
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_IRQ_LEVEL 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_BINDING_COMPAT_TOKEN espressif_esp32_gpio
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_BINDING_COMPAT_UPPER_TOKEN ESPRESSIF_ESP32_GPIO
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_BINDING_COMPAT_UNQUOTED espressif,esp32-gpio
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_MATCHES_espressif_esp32_gpio 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_VENDOR_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_VENDOR_IDX_0 "Espressif Systems"
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_MODEL_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_COMPAT_MODEL_IDX_0 "esp32-gpio"
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_STATUS_okay 1
+
+/* Pin control (pinctrl-<i>, pinctrl-names) properties: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_PINCTRL_NUM 0
+
+/* Generic property macros: */
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg {1072973824 /* 0x3ff44800 */, 2048 /* 0x800 */}
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_0 1072973824
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_1_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_IDX_1 2048
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_reg_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_controller 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_controller_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_ngpios 8
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_ngpios_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges {5 /* 0x5 */, 2 /* 0x2 */}
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_0 5
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_1_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_IDX_1 2
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0) \
+	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0) DT_DEBRACKET_INTERNAL sep \
+	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0, __VA_ARGS__) \
+	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 0, __VA_ARGS__) DT_DEBRACKET_INTERNAL sep \
+	fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, gpio_reserved_ranges, 1, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_LEN 2
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_gpio_reserved_ranges_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status "okay"
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_STRING_UNQUOTED okay
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_STRING_TOKEN okay
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_STRING_UPPER_TOKEN OKAY
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0 "okay"
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0_ENUM_IDX 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_IDX_0_ENUM_VAL_okay_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_ENUM_VAL_okay_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, status, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_LEN 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_status_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible {"espressif,esp32-gpio"}
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0 "espressif,esp32-gpio"
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_STRING_UNQUOTED espressif,esp32-gpio
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_STRING_TOKEN espressif_esp32_gpio
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_IDX_0_STRING_UPPER_TOKEN ESPRESSIF_ESP32_GPIO
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, compatible, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_LEN 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_compatible_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts {22 /* 0x16 */, 0 /* 0x0 */, 0 /* 0x0 */}
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_0 22
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_1_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_1 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_2_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_IDX_2 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupts_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent DT_N_S_soc_S_interrupt_controller_3ff00104
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_IDX_0 DT_N_S_soc_S_interrupt_controller_3ff00104
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_IDX_0_PH DT_N_S_soc_S_interrupt_controller_3ff00104
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_IDX_0_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM(fn) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM_VARGS(fn, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_FOREACH_PROP_ELEM_SEP_VARGS(fn, sep, ...) fn(DT_N_S_soc_S_gpio_S_gpio_3ff44800, interrupt_parent, 0, __VA_ARGS__)
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_LEN 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_interrupt_parent_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_dma_coherent 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_dma_coherent_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_deferred_init 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_deferred_init_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_wakeup_source 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_wakeup_source_EXISTS 1
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_pm_device_runtime_auto 0
+#define DT_N_S_soc_S_gpio_S_gpio_3ff44800_P_zephyr_pm_device_runtime_auto_EXISTS 1
+
+/*
  * Devicetree node: /leds
  *
  * Node identifier: DT_N_S_leds
@@ -3726,7 +3724,7 @@
 #define DT_N_S_leds_REQUIRES_ORDS \
 	0, /* / */ \
 	13, /* /soc/gpio/gpio@3ff44000 */ \
-	16, /* /soc/gpio/gpio@3ff44800 */
+	26, /* /soc/gpio/gpio@3ff44800 */
 
 /* Ordinals for what depends directly on this node: */
 #define DT_N_S_leds_SUPPORTS_ORDS \
@@ -3823,7 +3821,7 @@
 
 /* Ordinals for what this node depends on directly: */
 #define DT_N_S_leds_S_led1_REQUIRES_ORDS \
-	16, /* /soc/gpio/gpio@3ff44800 */ \
+	26, /* /soc/gpio/gpio@3ff44800 */ \
 	27, /* /leds */
 
 /* Ordinals for what depends directly on this node: */
