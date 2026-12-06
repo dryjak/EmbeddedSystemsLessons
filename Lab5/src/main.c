@@ -1,0 +1,318 @@
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/gpio.h>
+#include <zephyr/sys/printk.h>
+#include "actuators.h"
+#include "sensors.h"
+#include <zephyr/drivers/adc.h>
+
+#define YELLOW_LED_NODE DT_ALIAS(yellowled)
+#define RED_LED_NODE DT_ALIAS(redled)
+#define BUTTON_LEFT_NODE DT_ALIAS(buttonleft)
+#define BUTTON_RIGHT_NODE DT_ALIAS(buttonright)
+#define PIR_SENSOR_NODE DT_ALIAS(pirsensor)
+
+static const struct gpio_dt_spec led_yellow = GPIO_DT_SPEC_GET(YELLOW_LED_NODE, gpios);
+static const struct gpio_dt_spec led_red = GPIO_DT_SPEC_GET(RED_LED_NODE, gpios);
+static const struct gpio_dt_spec button_left = GPIO_DT_SPEC_GET(BUTTON_LEFT_NODE, gpios);
+static const struct gpio_dt_spec button_right = GPIO_DT_SPEC_GET(BUTTON_RIGHT_NODE, gpios);
+static const struct gpio_dt_spec pir_sensor = GPIO_DT_SPEC_GET(PIR_SENSOR_NODE, gpios);
+
+//variables
+AnalogSensor_t AnalogData;
+static volatile bool slow_blink_enabled = false;
+static volatile bool fast_blink_enabled = false;
+
+//define callbacks
+static struct gpio_callback pir_sensor_cb_data;
+static struct gpio_callback button_left_cb_data;
+static struct gpio_callback button_right_cb_data;
+
+//callback functions
+static void button_left_callback(const struct device *dev,
+                         struct gpio_callback *cb,
+                         uint32_t pins);
+static void button_right_callback(const struct device *dev,
+                         struct gpio_callback *cb,
+                         uint32_t pins);
+static void pir_sensor_callback(const struct device *dev,
+                         struct gpio_callback *cb,
+                         uint32_t pins);
+//events
+enum app_event_type {
+    APP_EVENT_ARM_BUTTON,
+    APP_EVENT_ACK_BUTTON,
+    APP_EVENT_MOTION,
+    APP_EVENT_RAIN,
+    APP_EVENT_GAS,
+    APP_EVENT_TIMEOUT,
+};
+struct app_event {
+    enum app_event_type type; 
+    int64_t timestamp_ms;
+};
+
+typedef enum {
+    STATE_DISARMED,
+    STATE_ARMED,
+    STATE_ALARM,
+    STATE_ACKNOWLEDGED,
+}CurrentState_t;
+CurrentState_t current_state = STATE_DISARMED;
+
+//private functions prototypes
+void handle_arm_button(void);
+void handle_ack_button(void);
+void handle_motion_detected(void);
+void handle_rain_detected(void);
+void handle_gas_detected(void);
+void handle_timeout(void);
+
+
+
+
+K_MSGQ_DEFINE(app_msgq, sizeof(struct app_event), 16, 4);
+static void send_event(enum app_event_type type) 
+{
+    struct app_event event = {
+        .type = type,
+        .timestamp_ms = k_uptime_get(),
+    };
+    k_msgq_put(&app_msgq, &event, K_NO_WAIT);
+}
+
+//control thread
+static void ControlThread(void *p1, void *p2, void *p3)
+{
+    struct app_event event;
+    while (1) {
+        k_msgq_get(&app_msgq, &event, K_FOREVER);
+
+        int64_t latency = k_uptime_get() - event.timestamp_ms;
+        printk("Event latency: %lld ms\n", latency);
+
+        switch (event.type) {
+            case APP_EVENT_ARM_BUTTON:
+                handle_arm_button();
+                break;
+            case APP_EVENT_ACK_BUTTON:
+                handle_ack_button();
+                break;
+            case APP_EVENT_MOTION:
+                handle_motion_detected();
+                break;
+            case APP_EVENT_RAIN:
+                handle_rain_detected();
+                break;
+            case APP_EVENT_GAS:
+                handle_gas_detected();
+                break;
+            case APP_EVENT_TIMEOUT:
+                handle_timeout();
+                break;
+            default:
+                printk("Unknown event type: %d\n", event.type);
+                break;
+        }
+    }
+}
+K_THREAD_DEFINE(control_thread_id, 1024, ControlThread, NULL, NULL, NULL, 7, 0, 0);
+
+
+//sensor thread
+static void SensorThread(void *p1, void *p2, void *p3)
+{
+static bool rain_active_prev = false;
+    while (1) 
+    {
+        //each 500ms read rain sensor
+        if (steam_sensor_read_raw(&AnalogData) == 0)
+        {
+            bool rain = steam_sensor_water_detected(&AnalogData);
+        
+            if (rain && !rain_active_prev) 
+            {
+                send_event(APP_EVENT_RAIN);
+            }
+
+            rain_active_prev = rain;
+        };
+
+        
+        k_sleep(K_MSEC(500));
+    }
+}
+K_THREAD_DEFINE(sensor_thread_id, 1024, SensorThread, NULL, NULL, NULL, 7, 0, 0);
+
+void led_blink_thread(void *p1, void *p2, void *p3)
+{
+    while (1) {
+        if (slow_blink_enabled) {
+            gpio_pin_toggle_dt(&led_yellow);
+            k_sleep(K_MSEC(1000));
+        } else if (fast_blink_enabled) {
+            gpio_pin_toggle_dt(&led_yellow);
+            k_sleep(K_MSEC(200));
+        } else {
+            k_sleep(K_MSEC(100));
+        }
+    }
+}
+K_THREAD_DEFINE(led_blink_thread_id, 1024, led_blink_thread, NULL, NULL, NULL, 7, 0, 0);
+
+int main(void)
+{
+    if (!gpio_is_ready_dt(&led_yellow)) {
+        printk("Yellow LED device not ready\n");
+        return 0;
+    }
+    if (!gpio_is_ready_dt(&led_red)) {
+        printk("Red LED device not ready\n");
+        return 0;
+    }
+    if (!gpio_is_ready_dt(&button_left)) {
+        printk("Left button device not ready\n");
+        return 0;
+    }
+    if (!gpio_is_ready_dt(&button_right)) {
+        printk("Right button device not ready\n");
+        return 0;
+    }
+    if (!gpio_is_ready_dt(&pir_sensor)) {
+        printk("PIR sensor device not ready\n");
+        return 0;
+    }
+
+    if (sensors_init(&AnalogData) != 0) {
+        printk("Error initializing sensors\n");
+        return 0;
+    }
+
+    gpio_pin_configure_dt(&led_yellow, GPIO_OUTPUT_INACTIVE);
+    gpio_pin_configure_dt(&led_red, GPIO_OUTPUT_INACTIVE);
+    gpio_pin_configure_dt(&button_left, GPIO_INPUT);
+    gpio_pin_configure_dt(&button_right, GPIO_INPUT);
+    gpio_pin_configure_dt(&pir_sensor, GPIO_INPUT);
+
+    //configure interrupts for buttons and pir sensor
+    gpio_pin_interrupt_configure_dt(&button_left, GPIO_INT_EDGE_TO_ACTIVE);
+    gpio_pin_interrupt_configure_dt(&button_right, GPIO_INT_EDGE_TO_ACTIVE);
+    gpio_pin_interrupt_configure_dt(&pir_sensor, GPIO_INT_EDGE_TO_ACTIVE);
+
+    //callbacks for gpios
+    gpio_init_callback(&button_left_cb_data, button_left_callback, BIT(button_left.pin));
+    gpio_add_callback(button_left.port, &button_left_cb_data);
+
+    gpio_init_callback(&button_right_cb_data, button_right_callback, BIT(button_right.pin));
+    gpio_add_callback(button_right.port, &button_right_cb_data);
+
+    gpio_init_callback(&pir_sensor_cb_data, pir_sensor_callback, BIT(pir_sensor.pin));
+    gpio_add_callback(pir_sensor.port, &pir_sensor_cb_data);
+
+    while (1) {
+        k_sleep(K_MSEC(1000));
+    }
+}
+
+//callbacks functions
+static void button_left_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+    static int64_t last_press_button_left = 0;
+    int64_t now = k_uptime_get();
+
+    if ((now - last_press_button_left) < 200) {
+        return;
+    }
+
+    last_press_button_left = now;
+    send_event(APP_EVENT_ARM_BUTTON);
+}
+static void button_right_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+    static int64_t last_press_button_right = 0;
+    int64_t now = k_uptime_get();
+
+    if ((now - last_press_button_right) < 200) {
+        return;
+    }
+
+    last_press_button_right = now;
+    send_event(APP_EVENT_ACK_BUTTON);
+}
+static void pir_sensor_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+    static int64_t last_press_pir_sensor = 0;
+    int64_t now = k_uptime_get();
+
+    if ((now - last_press_pir_sensor) < 200) {
+        return;
+    }
+
+    last_press_pir_sensor = now;
+    send_event(APP_EVENT_MOTION);
+}
+
+
+//private functions
+void handle_arm_button(void)
+{
+    if(current_state == STATE_DISARMED) 
+    {
+        current_state = STATE_ARMED;
+        slow_blink_enabled = true;
+        printk("System armed\n");
+    } 
+    else if (current_state == STATE_ARMED) 
+    {
+        current_state = STATE_DISARMED;
+        slow_blink_enabled = false;
+        printk("System disarmed\n");
+    }
+}
+
+void handle_ack_button(void)
+{
+    // Implementation for handling ack button event
+    //gpio_pin_toggle_dt(&led_red);
+    if (current_state == STATE_ALARM) {
+        current_state = STATE_ACKNOWLEDGED;
+        printk("Buzzer off\n");
+        printk("Alarm acknowledged\n");
+    }
+}
+
+void handle_motion_detected(void)
+{
+    if(current_state == STATE_ARMED) {
+        current_state = STATE_ALARM;
+        fast_blink_enabled = true;
+        printk("Motion detected! Alarm triggered!\n");
+    }
+}
+
+void handle_rain_detected(void)
+{
+    // Implementation for handling rain detected event
+    printk("Rain detected, value: %d\n", AnalogData.val_mv);
+    if (current_state == STATE_ARMED) {
+        current_state = STATE_ARMED;
+        //close the window
+        printk("Closing window due to rain detection\n");
+        printk("Rain detected!\n");
+    }
+}
+
+void handle_gas_detected(void)
+{
+    // Implementation for handling gas detected event
+    current_state = STATE_ALARM;
+    printk("Gas detected! Alarm triggered!\n");
+
+}
+
+void handle_timeout(void)
+{
+    if (current_state == STATE_ACKNOWLEDGED) {
+        current_state = STATE_ARMED;
+        printk("System armed due to timeout\n");
+    }
+}

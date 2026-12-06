@@ -1,0 +1,2 @@
+# Load Zephyr board defconfig descriptions.
+osource "/home/jakub/workspace/zephyr/boards/espressif/esp32_devkitc/Kconfig.defconfig"

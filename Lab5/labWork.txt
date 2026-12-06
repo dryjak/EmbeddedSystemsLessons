@@ -1,0 +1,104 @@
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/ {
+    aliases {
+        yellowled = &yellow_led;
+        redled = &red_led;
+        buttonleft = &button_left;
+        buttonright = &button_right;
+        pirsensor = &pir_sensor;
+        fancontrol = &fan0;
+        windowservo = &servo;
+        my-adc = &adc0;
+        my-adc-channel = &adc0_ch6;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        yellow_led: led1 {
+            gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+            label = "Yellow LED";
+        };
+
+        red_led: led2 {
+            gpios = <&gpio0 25 GPIO_ACTIVE_HIGH>;
+            label = "Red LED";
+        };
+    };
+
+    actuators {
+        compatible = "gpio-leds";
+
+        fan0: fan0 {
+            gpios = <&gpio0 18 GPIO_ACTIVE_HIGH>;
+            label = "Fan Control";
+        };
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+
+        debounce-interval-ms = <40>;
+        button_left: button1 {
+            gpios = <&gpio0 16 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            label = "Button left";
+        };
+
+        button_right: button2 {
+            gpios = <&gpio0 27 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            label = "Button right";
+        };
+    };
+    pirsensors {
+        compatible = "gpio-keys";
+
+        pir_sensor: pirsensor1 {
+            gpios = <&gpio0 26 (GPIO_PULL_DOWN |GPIO_ACTIVE_HIGH)>;
+            label = "Pir sensor";
+        };
+    };
+    servo: servo {
+        compatible = "pwm-servo";
+        pwms = <&mcpwm0 0 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+        min-pulse = <PWM_USEC(1000)>;
+        max-pulse = <PWM_USEC(2000)>;
+    };
+
+
+};
+
+
+//servo GPIO5
+&pinctrl {
+	mcpwm0_servo: mcpwm0_servo {
+		group1 {
+			pinmux = <MCPWM0_OUT0A_GPIO5>;
+			output-enable;
+		};
+	};
+};
+
+&mcpwm0 {
+        pinctrl-0 = <&mcpwm0_servo>;
+        pinctrl-names = "default";
+        prescale = <0>;
+        prescale-timer0 = <255>;
+        status = "okay";
+};
+
+//ADC1 (adc0) channel 6 is connected to GPIO1
+&adc0{
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    adc0_ch6: channel@6{
+        reg = <6>;
+        zephyr,gain = "ADC_GAIN_1_4";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,vref-mv = <3894>; //1.1V * 3.54 = 3.894 V
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,resolution = <12>;
+    };
+};

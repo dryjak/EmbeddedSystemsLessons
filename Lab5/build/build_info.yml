@@ -1,0 +1,65 @@
+cmake:
+  application:
+    configuration-dir: '/home/jakub/workspace/LearningZephyr/Lab5'
+    source-dir: '/home/jakub/workspace/LearningZephyr/Lab5'
+  board:
+    name: 'esp32_devkitc'
+    path:
+     - '/home/jakub/workspace/zephyr/boards/espressif/esp32_devkitc'
+    qualifiers: 'esp32/procpu'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/jakub/workspace/LearningZephyr/Lab5/dts/bindings'
+     - '/home/jakub/workspace/zephyr/dts/bindings'
+    files:
+     - '/home/jakub/workspace/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts'
+     - '/home/jakub/workspace/LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay'
+    include-dirs:
+     - '/home/jakub/workspace/modules/hal/ambiq/dts'
+     - '/home/jakub/workspace/modules/hal/atmel/include'
+     - '/home/jakub/workspace/modules/hal/bouffalolab/include'
+     - '/home/jakub/workspace/modules/hal/bouffalolab/include/zephyr'
+     - '/home/jakub/workspace/modules/hal/gigadevice/include'
+     - '/home/jakub/workspace/modules/hal/infineon/dts'
+     - '/home/jakub/workspace/modules/hal/microchip/include'
+     - '/home/jakub/workspace/modules/hal/microchip/dts'
+     - '/home/jakub/workspace/modules/hal/nuvoton/dts'
+     - '/home/jakub/workspace/modules/hal/nxp/dts'
+     - '/home/jakub/workspace/modules/hal/stm32/dts'
+     - '/home/jakub/workspace/modules/hal/ti/dts'
+     - '/home/jakub/workspace/LearningZephyr/Lab5/dts'
+     - '/home/jakub/workspace/zephyr/include'
+     - '/home/jakub/workspace/zephyr/include/zephyr'
+     - '/home/jakub/workspace/zephyr/dts/common'
+     - '/home/jakub/workspace/zephyr/dts/vendor'
+     - '/home/jakub/workspace/zephyr/dts/tricore'
+     - '/home/jakub/workspace/zephyr/dts/rx'
+     - '/home/jakub/workspace/zephyr/dts/x86'
+     - '/home/jakub/workspace/zephyr/dts/xtensa'
+     - '/home/jakub/workspace/zephyr/dts/sparc'
+     - '/home/jakub/workspace/zephyr/dts/riscv'
+     - '/home/jakub/workspace/zephyr/dts/posix'
+     - '/home/jakub/workspace/zephyr/dts/arm64'
+     - '/home/jakub/workspace/zephyr/dts/arm'
+     - '/home/jakub/workspace/zephyr/dts/arc'
+     - '/home/jakub/workspace/zephyr/dts'
+    user-files:
+     - '/home/jakub/workspace/LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay'
+  kconfig:
+    files:
+     - '/home/jakub/workspace/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu_defconfig'
+     - '/home/jakub/workspace/LearningZephyr/Lab5/prj.conf'
+    user-files:
+     - '/home/jakub/workspace/LearningZephyr/Lab5/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/jakub/zephyr-sdk-1.0.1'
+  zephyr:
+    version: '4.5.0-rc3'
+    zephyr-base: '/home/jakub/workspace/zephyr'
+version: '0.1.0'
+west:
+  command: '/home/jakub/workspace/.venv/bin/west build -p always -b esp32_devkitc/esp32/procpu'
+  topdir: '/home/jakub/workspace'
+  version: '1.5.0'
