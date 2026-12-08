@@ -68,7 +68,41 @@ void handle_gas_detected(void);
 void handle_timeout(void);
 
 
+K_SEM_DEFINE(alarm_sem, 0, 1);
+static void AlarmThread(void *p1, void *p2, void *p3)
+{
+    while (1)
+    {
+        if (current_state == STATE_ALARM) 
+        {
+            slow_blink_enabled = 0;
+            //blink yellow led fast and turn on buzzer
+            gpio_pin_toggle_dt(&led_yellow);
+            //buzzer_on();
+            printk("ALARM: LED toggle\n");
+            printk("ALARM: Buzzer beep\n");
 
+            k_sem_take(&alarm_sem, K_MSEC(500));
+            //k_sleep(K_MSEC(500));
+            
+        }
+        // else if (current_state == STATE_ACKNOWLEDGED) 
+        // {
+        //     //blink yellow led slow and turn off buzzer
+        //     gpio_pin_set_dt(&led_yellow, 0);
+        //     //buzzer_off();
+        //     //printk("ACKNOWLEDGED\n");
+        //     k_sleep(K_MSEC(1000));
+        // }
+        else
+        {
+            //k_sleep(K_MSEC(1000));
+            k_sem_take(&alarm_sem, K_FOREVER);
+        }
+        
+    }
+}
+K_THREAD_DEFINE(alarm_thread_id, 1024, AlarmThread, NULL, NULL, NULL, 7, 0, 0);
 
 K_MSGQ_DEFINE(app_msgq, sizeof(struct app_event), 16, 4);
 static void send_event(enum app_event_type type) 
@@ -115,8 +149,14 @@ static void ControlThread(void *p1, void *p2, void *p3)
         }
     }
 }
-K_THREAD_DEFINE(control_thread_id, 1024, ControlThread, NULL, NULL, NULL, 7, 0, 0);
+K_THREAD_DEFINE(control_thread_id, 1024, ControlThread, NULL, NULL, NULL, 6, 0, 0);
 
+//timer 
+static void ack_timeout_handler(struct k_timer *timer_id)
+{
+    send_event(APP_EVENT_TIMEOUT);
+}
+K_TIMER_DEFINE(timeout_timer, ack_timeout_handler, NULL);
 
 //sensor thread
 static void SensorThread(void *p1, void *p2, void *p3)
@@ -149,10 +189,8 @@ void led_blink_thread(void *p1, void *p2, void *p3)
         if (slow_blink_enabled) {
             gpio_pin_toggle_dt(&led_yellow);
             k_sleep(K_MSEC(1000));
-        } else if (fast_blink_enabled) {
-            gpio_pin_toggle_dt(&led_yellow);
-            k_sleep(K_MSEC(200));
-        } else {
+        }
+         else {
             k_sleep(K_MSEC(100));
         }
     }
@@ -264,6 +302,7 @@ void handle_arm_button(void)
     else if (current_state == STATE_ARMED) 
     {
         current_state = STATE_DISARMED;
+        gpio_pin_set_dt(&led_yellow, 0);
         slow_blink_enabled = false;
         printk("System disarmed\n");
     }
@@ -275,8 +314,16 @@ void handle_ack_button(void)
     //gpio_pin_toggle_dt(&led_red);
     if (current_state == STATE_ALARM) {
         current_state = STATE_ACKNOWLEDGED;
-        printk("Buzzer off\n");
-        printk("Alarm acknowledged\n");
+        printk("ACKNOWLEDGED\n");
+        k_sem_give(&alarm_sem);
+        gpio_pin_set_dt(&led_yellow, 0);
+
+        //start the timer
+        k_timer_start(&timeout_timer, K_MSEC(5000), K_NO_WAIT);
+        printk("Timeout\n");
+
+        //buzzer_off();
+
     }
 }
 
@@ -284,8 +331,11 @@ void handle_motion_detected(void)
 {
     if(current_state == STATE_ARMED) {
         current_state = STATE_ALARM;
+        k_sem_give(&alarm_sem);
+
         fast_blink_enabled = true;
         printk("Motion detected! Alarm triggered!\n");
+        
     }
 }
 
@@ -296,8 +346,10 @@ void handle_rain_detected(void)
     if (current_state == STATE_ARMED) {
         current_state = STATE_ARMED;
         //close the window
-        printk("Closing window due to rain detection\n");
         printk("Rain detected!\n");
+        printk("Closing window\n");
+
+        //TODO: implement closing window function
     }
 }
 
@@ -305,14 +357,15 @@ void handle_gas_detected(void)
 {
     // Implementation for handling gas detected event
     current_state = STATE_ALARM;
+    k_sem_give(&alarm_sem);
     printk("Gas detected! Alarm triggered!\n");
-
 }
 
 void handle_timeout(void)
 {
     if (current_state == STATE_ACKNOWLEDGED) {
         current_state = STATE_ARMED;
-        printk("System armed due to timeout\n");
+        slow_blink_enabled = true;
+        printk("ARMED\n");
     }
 }

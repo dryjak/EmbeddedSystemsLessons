@@ -8,67 +8,69 @@ ELF Header:
   Type:                              EXEC (Executable file)
   Machine:                           Tensilica Xtensa Processor
   Version:                           0x1
-  Entry point address:               0x40083d1c
+  Entry point address:               0x40083e44
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          1647608 (bytes into file)
+  Start of section headers:          1666612 (bytes into file)
   Flags:                             0x300
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
   Number of program headers:         11
   Size of section headers:           40 (bytes)
-  Number of section headers:         48
-  Section header string table index: 47
+  Number of section headers:         50
+  Section header string table index: 49
 
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .rtc.text         PROGBITS        400c0000 024340 000000 00   W  0   0  1
-  [ 2] .rtc.dummy        PROGBITS        3ff80000 024340 000000 00   W  0   0  1
-  [ 3] .rtc.force_fast   PROGBITS        3ff80000 024340 000000 00   W  0   0  1
-  [ 4] .rtc.data         PROGBITS        50000000 024340 000000 00   W  0   0  1
+  [ 1] .rtc.text         PROGBITS        400c0000 024410 000000 00   W  0   0  1
+  [ 2] .rtc.dummy        PROGBITS        3ff80000 024410 000000 00   W  0   0  1
+  [ 3] .rtc.force_fast   PROGBITS        3ff80000 024410 000000 00   W  0   0  1
+  [ 4] .rtc.data         PROGBITS        50000000 024410 000000 00   W  0   0  1
   [ 5] .rtc.force_slow   PROGBITS        50000000 000194 000028 00  WA  0   0  4
-  [ 6] .rtc_noinit       PROGBITS        50000028 024340 000000 00   W  0   0  1
-  [ 7] .rtc_slow_re[...] PROGBITS        50001fe8 024340 000000 00   W  0   0  1
+  [ 6] .rtc_noinit       PROGBITS        50000028 024410 000000 00   W  0   0  1
+  [ 7] .rtc_slow_re[...] PROGBITS        50001fe8 024410 000000 00   W  0   0  1
   [ 8] .iram0.vectors    PROGBITS        40080000 0001bc 000400 00  AX  0   0  4
-  [ 9] .iram0.text       PROGBITS        40080400 0005bc 008884 00  AX  0   0  4
-  [10] .loader.text      PROGBITS        40088c84 008e40 0003ac 00  AX  0   0  4
-  [11] .iram0.text_end   NOBITS          40089030 00aa38 0000d0 00  WA  0   0  1
-  [12] .iram0.data       PROGBITS        40089100 024340 000000 00   W  0   0  1
-  [13] .iram0.bss        PROGBITS        40089100 024340 000000 00   W  0   0  1
-  [14] .dram0.data       PROGBITS        3ffb0000 0091f0 001848 00  WA  0   0  8
-  [15] .loader.data      PROGBITS        3ffb1848 00aa38 000420 00   A  0   0  4
-  [16] sw_isr_table      PROGBITS        3ffb1c68 00ae58 000100 00  WA  0   0  4
-  [17] device_states     PROGBITS        3ffb1d68 00af58 00000c 00  WA  0   0  1
-  [18] k_heap_area       PROGBITS        3ffb1d74 00af64 000014 00  WA  0   0  4
-  [19] k_mutex_area      PROGBITS        3ffb1d88 00af78 000028 00  WA  0   0  4
-  [20] k_msgq_area       PROGBITS        3ffb1db0 00afa0 000028 00  WA  0   0  4
-  [21] .dram0.bss        NOBITS          3ffb1dd8 00afc8 0014a8 00  WA  0   0  8
-  [22] .dram0.noinit     NOBITS          3ffe8c00 024340 002100 00  WA  0   0 16
-  [23] .flash.rodat[...] NOBITS          0000ae30 00afc8 0051d0 00  WA  0   0  1
-  [24] .flash.rodata     PROGBITS        3f400000 010000 000f70 00   A  0   0 65536
-  [25] .flash.rodata_end PROGBITS        3f401180 011180 00ee80 00  WA  0   0 16
-  [26] initlevel         PROGBITS        3f400f70 010f70 000060 00   A  0   0  4
-  [27] device_area       PROGBITS        3f400fd0 010fd0 0000a8 00   A  0   0  4
-  [28] _static_thre[...] PROGBITS        3f401078 011078 000090 00   A  0   0  8
-  [29] device_api_area   PROGBITS        3f401108 011108 00006c 00   A  0   0  4
-  [30] .text_dummy       PROGBITS        00020000 024340 000000 00   W  0   0  1
-  [31] .text             PROGBITS        400d0000 020000 004340 00 WAX  0   0 65536
-  [32] .comment          PROGBITS        00000000 024340 00001f 01  MS  0   0  1
-  [33] .debug_aranges    PROGBITS        00000000 024360 002930 00      0   0  8
-  [34] .debug_info       PROGBITS        00000000 026c90 09d037 00      0   0  1
-  [35] .debug_abbrev     PROGBITS        00000000 0c3cc7 0183d0 00      0   0  1
-  [36] .debug_line       PROGBITS        00000000 0dc097 05121b 00      0   0  1
-  [37] .debug_frame      PROGBITS        00000000 12d2b4 005f08 00      0   0  4
-  [38] .debug_str        PROGBITS        00000000 1331bc 019a15 01  MS  0   0  1
-  [39] .debug_line_str   PROGBITS        00000000 14cbd1 005d72 01  MS  0   0  1
-  [40] .debug_loclists   PROGBITS        00000000 152943 01a857 00      0   0  1
-  [41] .debug_rnglists   PROGBITS        00000000 16d19a 003ebe 00      0   0  1
-  [42] .xtensa.info      NOTE            00000000 171058 000038 00      0   0  1
-  [43] .xt.prop          PROGBITS        00000000 171090 00aa7c 00      0   0  1
-  [44] .xt.lit           PROGBITS        00000000 17bb0c 000668 00      0   0  1
-  [45] .symtab           SYMTAB          00000000 17c174 009460 10     46 564  4
-  [46] .strtab           STRTAB          00000000 1855d4 00cbc6 00      0   0  1
-  [47] .shstrtab         STRTAB          00000000 19219a 00025d 00      0   0  1
+  [ 9] .iram0.text       PROGBITS        40080400 0005bc 0089ac 00  AX  0   0  4
+  [10] .loader.text      PROGBITS        40088dac 008f68 0003a4 00  AX  0   0  4
+  [11] .iram0.text_end   NOBITS          40089150 00ab58 0000b0 00  WA  0   0  1
+  [12] .iram0.data       PROGBITS        40089200 024410 000000 00   W  0   0  1
+  [13] .iram0.bss        PROGBITS        40089200 024410 000000 00   W  0   0  1
+  [14] .dram0.data       PROGBITS        3ffb0000 009310 001848 00  WA  0   0  8
+  [15] .loader.data      PROGBITS        3ffb1848 00ab58 000420 00   A  0   0  4
+  [16] sw_isr_table      PROGBITS        3ffb1c68 00af78 000100 00  WA  0   0  4
+  [17] device_states     PROGBITS        3ffb1d68 00b078 00000c 00  WA  0   0  1
+  [18] k_timer_area      PROGBITS        3ffb1d78 00b088 000038 00  WA  0   0  8
+  [19] k_heap_area       PROGBITS        3ffb1db0 00b0c0 000014 00  WA  0   0  4
+  [20] k_mutex_area      PROGBITS        3ffb1dc4 00b0d4 000028 00  WA  0   0  4
+  [21] k_msgq_area       PROGBITS        3ffb1dec 00b0fc 000028 00  WA  0   0  4
+  [22] k_sem_area        PROGBITS        3ffb1e14 00b124 000010 00  WA  0   0  4
+  [23] .dram0.bss        NOBITS          3ffb1e28 00b138 001518 00  WA  0   0  8
+  [24] .dram0.noinit     NOBITS          3ffe8c00 024410 002500 00  WA  0   0 16
+  [25] .flash.rodat[...] NOBITS          0000af9c 00b134 005064 00  WA  0   0  1
+  [26] .flash.rodata     PROGBITS        3f400000 010000 000f70 00   A  0   0 65536
+  [27] .flash.rodata_end PROGBITS        3f4011b0 0111b0 00ee50 00  WA  0   0 16
+  [28] initlevel         PROGBITS        3f400f70 010f70 000060 00   A  0   0  4
+  [29] device_area       PROGBITS        3f400fd0 010fd0 0000a8 00   A  0   0  4
+  [30] _static_thre[...] PROGBITS        3f401078 011078 0000c0 00   A  0   0  8
+  [31] device_api_area   PROGBITS        3f401138 011138 00006c 00   A  0   0  4
+  [32] .text_dummy       PROGBITS        00020000 024410 000000 00   W  0   0  1
+  [33] .text             PROGBITS        400d0000 020000 004410 00 WAX  0   0 65536
+  [34] .comment          PROGBITS        00000000 024410 00001f 01  MS  0   0  1
+  [35] .debug_aranges    PROGBITS        00000000 024430 0029a0 00      0   0  8
+  [36] .debug_info       PROGBITS        00000000 026dd0 09f015 00      0   0  1
+  [37] .debug_abbrev     PROGBITS        00000000 0c5de5 0189be 00      0   0  1
+  [38] .debug_line       PROGBITS        00000000 0de7a3 052757 00      0   0  1
+  [39] .debug_frame      PROGBITS        00000000 130efc 006020 00      0   0  4
+  [40] .debug_str        PROGBITS        00000000 136f1c 019c09 01  MS  0   0  1
+  [41] .debug_line_str   PROGBITS        00000000 150b25 005d9e 01  MS  0   0  1
+  [42] .debug_loclists   PROGBITS        00000000 1568c3 01aeb8 00      0   0  1
+  [43] .debug_rnglists   PROGBITS        00000000 17177b 003fb0 00      0   0  1
+  [44] .xtensa.info      NOTE            00000000 17572b 000038 00      0   0  1
+  [45] .xt.prop          PROGBITS        00000000 175763 00ac08 00      0   0  1
+  [46] .xt.lit           PROGBITS        00000000 18036b 000670 00      0   0  1
+  [47] .symtab           SYMTAB          00000000 1809dc 009530 10     48 570  4
+  [48] .strtab           STRTAB          00000000 189f0c 00ccb2 00      0   0  1
+  [49] .shstrtab         STRTAB          00000000 196bbe 000275 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -78,15 +80,15 @@ Key to Flags:
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
   LOAD           0x000194 0x50000000 0x00000000 0x00028 0x00028 RW  0x4
-  LOAD           0x0001bc 0x40080000 0x00000028 0x09030 0x09030 R E 0x4
-  LOAD           0x0091f0 0x3ffb0000 0x00009058 0x01848 0x01848 RW  0x8
-  LOAD           0x000000 0x40089030 0x00009058 0x00000 0x000d0 RW  0x1
-  LOAD           0x00aa38 0x3ffb1848 0x0000a8a0 0x00590 0x00590 RW  0x4
-  LOAD           0x000000 0x0000ae30 0x0000ae30 0x00000 0x051d0 RW  0x1
-  LOAD           0x000000 0x3ffb1dd8 0x0000ae30 0x00000 0x014a8 RW  0x8
+  LOAD           0x0001bc 0x40080000 0x00000028 0x09150 0x09150 R E 0x4
+  LOAD           0x009310 0x3ffb0000 0x00009178 0x01848 0x01848 RW  0x8
+  LOAD           0x000000 0x40089150 0x00009178 0x00000 0x000b0 RW  0x1
+  LOAD           0x00ab58 0x3ffb1848 0x0000a9c0 0x005dc 0x005dc RW  0x8
+  LOAD           0x000000 0x0000af9c 0x0000af9c 0x00000 0x05064 RW  0x1
+  LOAD           0x000000 0x3ffb1e28 0x0000af9c 0x00000 0x01518 RW  0x8
   LOAD           0x010000 0x3f400000 0x00010000 0x10000 0x10000 RW  0x10000
-  LOAD           0x020000 0x400d0000 0x00020000 0x04340 0x04340 RWE 0x10000
-  LOAD           0x000000 0x3ffe8c00 0x3ffe8c00 0x00000 0x02100 RW  0x10
+  LOAD           0x020000 0x400d0000 0x00020000 0x04410 0x04410 RWE 0x10000
+  LOAD           0x000000 0x3ffe8c00 0x3ffe8c00 0x00000 0x02500 RW  0x10
   GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
 
  Section to Segment mapping:
@@ -95,7 +97,7 @@ Program Headers:
    01     .iram0.vectors .iram0.text .loader.text 
    02     .dram0.data 
    03     .iram0.text_end 
-   04     .loader.data sw_isr_table device_states k_heap_area k_mutex_area k_msgq_area 
+   04     .loader.data sw_isr_table device_states k_timer_area k_heap_area k_mutex_area k_msgq_area k_sem_area 
    05     .flash.rodata_dummy 
    06     .dram0.bss 
    07     .flash.rodata .flash.rodata_end initlevel device_area _static_thread_data_area device_api_area 
