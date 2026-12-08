@@ -17,6 +17,7 @@ set_target_properties(${DEVICETREE_TARGET}
     "DT_ALIAS|sw0" "/buttons/button_0"
     "DT_ALIAS|buttonleft" "/buttons/button1"
     "DT_ALIAS|buttonright" "/buttons/button2"
+    "DT_ALIAS|buttongas" "/buttons/button3"
     "DT_ALIAS|yellowled" "/leds/led1"
     "DT_ALIAS|redled" "/leds/led2"
     "DT_ALIAS|fancontrol" "/actuators/fan0"
@@ -1620,6 +1621,13 @@ set_target_properties(${DEVICETREE_TARGET}
     "DT_REG|/buttons/button2|ADDR" ""
     "DT_REG|/buttons/button2|SIZE" ""
     "DT_UNIT_ADDR|/buttons/button2" "NONE"
+    "DT_NODE|/buttons/button3" TRUE
+    "DT_NODELABEL|button_gas" "/buttons/button3"
+    "DT_PROP|/buttons/button3|label" "Button gas"
+    "DT_REG|/buttons/button3|NUM" "0"
+    "DT_REG|/buttons/button3|ADDR" ""
+    "DT_REG|/buttons/button3|SIZE" ""
+    "DT_UNIT_ADDR|/buttons/button3" "NONE"
     "DT_NODE|/leds" TRUE
     "DT_PROP|/leds|compatible" "gpio-leds"
     "DT_REG|/leds|NUM" "0"

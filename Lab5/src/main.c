@@ -16,7 +16,7 @@ static const struct gpio_dt_spec led_red = GPIO_DT_SPEC_GET(RED_LED_NODE, gpios)
 static const struct gpio_dt_spec button_left = GPIO_DT_SPEC_GET(BUTTON_LEFT_NODE, gpios);
 static const struct gpio_dt_spec button_right = GPIO_DT_SPEC_GET(BUTTON_RIGHT_NODE, gpios);
 static const struct gpio_dt_spec pir_sensor = GPIO_DT_SPEC_GET(PIR_SENSOR_NODE, gpios);
-
+static const struct gpio_dt_spec button_gas = GPIO_DT_SPEC_GET(DT_ALIAS(buttongas), gpios);
 //variables
 AnalogSensor_t AnalogData;
 static volatile bool slow_blink_enabled = false;
@@ -26,6 +26,7 @@ static volatile bool fast_blink_enabled = false;
 static struct gpio_callback pir_sensor_cb_data;
 static struct gpio_callback button_left_cb_data;
 static struct gpio_callback button_right_cb_data;
+static struct gpio_callback button_gas_cb_data;
 
 //callback functions
 static void button_left_callback(const struct device *dev,
@@ -35,6 +36,9 @@ static void button_right_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins);
 static void pir_sensor_callback(const struct device *dev,
+                         struct gpio_callback *cb,
+                         uint32_t pins);
+static void gas_sensor_callback(const struct device *dev,
                          struct gpio_callback *cb,
                          uint32_t pins);
 //events
@@ -225,17 +229,25 @@ int main(void)
         return 0;
     }
 
+    if (!gpio_is_ready_dt(&button_gas)) {
+        printk("Gas button device not ready\n");
+        return 0;
+    }
+
     gpio_pin_configure_dt(&led_yellow, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&led_red, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&button_left, GPIO_INPUT);
     gpio_pin_configure_dt(&button_right, GPIO_INPUT);
     gpio_pin_configure_dt(&pir_sensor, GPIO_INPUT);
+    gpio_pin_configure_dt(&button_gas, GPIO_INPUT);
+
 
     //configure interrupts for buttons and pir sensor
     gpio_pin_interrupt_configure_dt(&button_left, GPIO_INT_EDGE_TO_ACTIVE);
     gpio_pin_interrupt_configure_dt(&button_right, GPIO_INT_EDGE_TO_ACTIVE);
     gpio_pin_interrupt_configure_dt(&pir_sensor, GPIO_INT_EDGE_TO_ACTIVE);
-
+    gpio_pin_interrupt_configure_dt(&button_gas, GPIO_INT_EDGE_TO_ACTIVE);
+    
     //callbacks for gpios
     gpio_init_callback(&button_left_cb_data, button_left_callback, BIT(button_left.pin));
     gpio_add_callback(button_left.port, &button_left_cb_data);
@@ -245,6 +257,9 @@ int main(void)
 
     gpio_init_callback(&pir_sensor_cb_data, pir_sensor_callback, BIT(pir_sensor.pin));
     gpio_add_callback(pir_sensor.port, &pir_sensor_cb_data);
+
+    gpio_init_callback(&button_gas_cb_data, gas_sensor_callback, BIT(button_gas.pin));
+    gpio_add_callback(button_gas.port, &button_gas_cb_data);
 
     while (1) {
         k_sleep(K_MSEC(1000));
@@ -287,6 +302,18 @@ static void pir_sensor_callback(const struct device *dev, struct gpio_callback *
 
     last_press_pir_sensor = now;
     send_event(APP_EVENT_MOTION);
+}
+static void gas_sensor_callback(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+    static int64_t last_press_gas_sensor = 0;
+    int64_t now = k_uptime_get();
+
+    if ((now - last_press_gas_sensor) < 200) {
+        return;
+    }
+
+    last_press_gas_sensor = now;
+    send_event(APP_EVENT_GAS);
 }
 
 

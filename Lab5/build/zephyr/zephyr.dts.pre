@@ -1040,6 +1040,7 @@
         redled = &red_led;
         buttonleft = &button_left;
         buttonright = &button_right;
+        buttongas = &button_gas;
         pirsensor = &pir_sensor;
         fancontrol = &fan0;
         windowservo = &servo;
@@ -1082,6 +1083,11 @@
         button_right: button2 {
             gpios = <&gpio0 27 ((1 << 4) | (1 << 0))>;
             label = "Button right";
+        };
+
+        button_gas: button3 {
+            gpios = <&gpio0 12 ((1 << 4) | (1 << 0))>;
+            label = "Button gas";
         };
     };
     pirsensors {

@@ -30,11 +30,12 @@
 		redled = &red_led;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:6 */
 		buttonleft = &button_left;   /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:7 */
 		buttonright = &button_right; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:8 */
-		pirsensor = &pir_sensor;     /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:9 */
-		fancontrol = &fan0;          /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:10 */
-		windowservo = &servo;        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:11 */
-		my-adc = &adc0;              /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:12 */
-		my-adc-channel = &adc0_ch6;  /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:13 */
+		buttongas = &button_gas;     /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:9 */
+		pirsensor = &pir_sensor;     /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:10 */
+		fancontrol = &fan0;          /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:11 */
+		windowservo = &servo;        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:12 */
+		my-adc = &adc0;              /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:13 */
+		my-adc-channel = &adc0_ch6;  /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:14 */
 	};
 
 	/* node '/soc' defined in zephyr/dts/xtensa/xtensa.dtsi:10 */
@@ -359,12 +360,12 @@
 			interrupt-parent = < &intc >;         /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:282 */
 			clocks = < &clock 0x69 >;             /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:283 */
 			#pwm-cells = < 0x3 >;                 /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:284 */
-			pinctrl-0 = < &mcpwm0_servo >;        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:83 */
-			pinctrl-names = "default";            /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:84 */
-			prescale = < 0x0 >;                   /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:85 */
-			prescale-timer0 = < 0xff >;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:86 */
-			status = "okay";                      /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:87 */
-			phandle = < 0x11 >;                   /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:63 */
+			pinctrl-0 = < &mcpwm0_servo >;        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:89 */
+			pinctrl-names = "default";            /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:90 */
+			prescale = < 0x0 >;                   /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:91 */
+			prescale-timer0 = < 0xff >;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:92 */
+			status = "okay";                      /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:93 */
+			phandle = < 0x11 >;                   /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:69 */
 		};
 
 		/* node '/soc/mcpwm@3ff6c000' defined in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:288 */
@@ -667,18 +668,18 @@
 			unit = < 0x1 >;                     /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:528 */
 			channel-count = < 0x8 >;            /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:529 */
 			#io-channel-cells = < 0x1 >;        /* in zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi:530 */
-			status = "okay";                    /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:92 */
-			#address-cells = < 0x1 >;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:93 */
-			#size-cells = < 0x0 >;              /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:94 */
+			status = "okay";                    /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:98 */
+			#address-cells = < 0x1 >;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:99 */
+			#size-cells = < 0x0 >;              /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:100 */
 
-			/* node '/soc/adc@3ff48800/channel@6' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:96 */
+			/* node '/soc/adc@3ff48800/channel@6' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:102 */
 			adc0_ch6: channel@6 {
-				reg = < 0x6 >;                         /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:97 */
-				zephyr,gain = "ADC_GAIN_1_4";          /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:98 */
-				zephyr,reference = "ADC_REF_INTERNAL"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:99 */
-				zephyr,vref-mv = < 0xf36 >;            /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:100 */
-				zephyr,acquisition-time = < 0x0 >;     /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:101 */
-				zephyr,resolution = < 0xc >;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:102 */
+				reg = < 0x6 >;                         /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:103 */
+				zephyr,gain = "ADC_GAIN_1_4";          /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:104 */
+				zephyr,reference = "ADC_REF_INTERNAL"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:105 */
+				zephyr,vref-mv = < 0xf36 >;            /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:106 */
+				zephyr,acquisition-time = < 0x0 >;     /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:107 */
+				zephyr,resolution = < 0xc >;           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:108 */
 			};
 		};
 
@@ -976,14 +977,14 @@
 			};
 		};
 
-		/* node '/pin-controller/mcpwm0_servo' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:74 */
+		/* node '/pin-controller/mcpwm0_servo' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:80 */
 		mcpwm0_servo: mcpwm0_servo {
-			phandle = < 0x7 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:83 */
+			phandle = < 0x7 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:89 */
 
-			/* node '/pin-controller/mcpwm0_servo/group1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:75 */
+			/* node '/pin-controller/mcpwm0_servo/group1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:81 */
 			group1 {
-				pinmux = < 0x107fc5 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:76 */
-				output-enable;         /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:77 */
+				pinmux = < 0x107fc5 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:82 */
+				output-enable;         /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:83 */
 			};
 		};
 	};
@@ -1000,8 +1001,8 @@
 
 	/* node '/buttons' defined in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:25 */
 	buttons {
-		compatible = "gpio-keys";        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:40 */
-		debounce-interval-ms = < 0x28 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:42 */
+		compatible = "gpio-keys";        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:41 */
+		debounce-interval-ms = < 0x28 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:43 */
 
 		/* node '/buttons/button_0' defined in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:28 */
 		button0: button_0 {
@@ -1010,63 +1011,69 @@
 			zephyr,code = < 0xb >;       /* in zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts:31 */
 		};
 
-		/* node '/buttons/button1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:43 */
+		/* node '/buttons/button1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:44 */
 		button_left: button1 {
-			gpios = < &gpio1 0x1 0x11 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:44 */
-			label = "Button left";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:45 */
+			gpios = < &gpio1 0x1 0x11 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:45 */
+			label = "Button left";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:46 */
 		};
 
-		/* node '/buttons/button2' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:48 */
+		/* node '/buttons/button2' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:49 */
 		button_right: button2 {
-			gpios = < &gpio0 0x1b 0x11 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:49 */
-			label = "Button right";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:50 */
+			gpios = < &gpio0 0x1b 0x11 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:50 */
+			label = "Button right";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:51 */
+		};
+
+		/* node '/buttons/button3' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:54 */
+		button_gas: button3 {
+			gpios = < &gpio0 0xc 0x11 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:55 */
+			label = "Button gas";        /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:56 */
 		};
 	};
 
-	/* node '/leds' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:16 */
+	/* node '/leds' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:17 */
 	leds {
-		compatible = "gpio-leds"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:17 */
+		compatible = "gpio-leds"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:18 */
 
-		/* node '/leds/led1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:19 */
+		/* node '/leds/led1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:20 */
 		yellow_led: led1 {
-			gpios = < &gpio1 0x0 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:20 */
-			label = "Yellow LED";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:21 */
+			gpios = < &gpio1 0x0 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:21 */
+			label = "Yellow LED";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:22 */
 		};
 
-		/* node '/leds/led2' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:24 */
+		/* node '/leds/led2' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:25 */
 		red_led: led2 {
-			gpios = < &gpio0 0x19 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:25 */
-			label = "Red LED";           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:26 */
+			gpios = < &gpio0 0x19 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:26 */
+			label = "Red LED";           /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:27 */
 		};
 	};
 
-	/* node '/actuators' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:30 */
+	/* node '/actuators' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:31 */
 	actuators {
-		compatible = "gpio-leds"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:31 */
+		compatible = "gpio-leds"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:32 */
 
-		/* node '/actuators/fan0' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:33 */
+		/* node '/actuators/fan0' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:34 */
 		fan0: fan0 {
-			gpios = < &gpio0 0x12 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:34 */
-			label = "Fan Control";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:35 */
+			gpios = < &gpio0 0x12 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:35 */
+			label = "Fan Control";       /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:36 */
 		};
 	};
 
-	/* node '/pirsensors' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:53 */
+	/* node '/pirsensors' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:59 */
 	pirsensors {
-		compatible = "gpio-keys"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:54 */
+		compatible = "gpio-keys"; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:60 */
 
-		/* node '/pirsensors/pirsensor1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:56 */
+		/* node '/pirsensors/pirsensor1' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:62 */
 		pir_sensor: pirsensor1 {
-			gpios = < &gpio0 0x1a 0x20 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:57 */
-			label = "Pir sensor";         /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:58 */
+			gpios = < &gpio0 0x1a 0x20 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:63 */
+			label = "Pir sensor";         /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:64 */
 		};
 	};
 
-	/* node '/servo' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:61 */
+	/* node '/servo' defined in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:67 */
 	servo: servo {
-		compatible = "pwm-servo";             /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:62 */
-		pwms = < &mcpwm0 0x0 0x1312d00 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:63 */
-		min-pulse = < 0xf4240 >;              /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:64 */
-		max-pulse = < 0x1e8480 >;             /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:65 */
+		compatible = "pwm-servo";             /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:68 */
+		pwms = < &mcpwm0 0x0 0x1312d00 0x0 >; /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:69 */
+		min-pulse = < 0xf4240 >;              /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:70 */
+		max-pulse = < 0x1e8480 >;             /* in LearningZephyr/Lab5/esp32_devkitc_esp32_procpu.overlay:71 */
 	};
 };
