@@ -13,8 +13,10 @@ Real-time smart-home controller simulation built with **Zephyr RTOS** on **ESP32
 - **Acknowledge & Auto-Rearm:** Right button silences the buzzer, stops the fan, and enters `ACKNOWLEDGED` for 5 seconds (`k_timer`) before automatically returning to `ARMED`.
 - **Diagnostics:** Periodic UART status report every 2 seconds (`State`, `Rain`, `Motion`, `Window`, `Fan`, `Uptime`).
 
+<img width="4096" height="3072" alt="IMG_20261213_180052494" src="https://github.com/user-attachments/assets/7807ed13-0917-4084-8593-b479c6f3b530" />
+
+
 ## RTOS Synchronization
-<img width="2048"  alt="IMG_20261213_180052494" src="https://github.com/user-attachments/assets/a31d1c27-dad7-4093-a044-c81c922d6c43" />
 
 - **Message Queue (`app_msgq`):** 16-slot FIFO decoupling event producers (GPIO ISRs, `timeout_timer`, `SensorThread`) from `ControlThread`. Enables non-blocking event posting from interrupts (`K_NO_WAIT`) with timestamps for latency measurement.
 - **Binary Semaphore (`alarm_sem`):** Keeps the high-priority `AlarmThread` (prio `3`) blocked with zero CPU usage outside `ALARM` (`K_FOREVER`) and provides an interruptible 500 ms period during alarms so `ACK` stops the buzzer immediately.
