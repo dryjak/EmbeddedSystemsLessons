@@ -176,6 +176,9 @@
 /home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/adc/CMakeFiles/drivers__adc.dir
 /home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/adc/CMakeFiles/edit_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/adc/CMakeFiles/rebuild_cache.dir
+/home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/buzzer/CMakeFiles/drivers__buzzer.dir
+/home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/buzzer/CMakeFiles/edit_cache.dir
+/home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/buzzer/CMakeFiles/rebuild_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/clock_control/CMakeFiles/drivers__clock_control.dir
 /home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/clock_control/CMakeFiles/edit_cache.dir
 /home/jakub/workspace/LearningZephyr/Lab5/build/zephyr/drivers/clock_control/CMakeFiles/rebuild_cache.dir

@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include <zephyr/devicetree.h>
 
+#define rain_threshold 500 //threshold for water detection in mV
+
 typedef struct{
 
     uint16_t buf;

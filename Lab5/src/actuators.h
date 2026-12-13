@@ -14,5 +14,8 @@ void window_close(void);
 void door_open(void);
 void door_close(void);
 
+void buzzer_set(bool on);
+void buzzer_pwm_set(bool on);
+
 
 #endif /* ACTUATORS_H */

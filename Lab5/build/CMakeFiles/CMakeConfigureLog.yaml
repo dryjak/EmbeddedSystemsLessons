@@ -3358,3 +3358,187 @@ events:
         - "/snap/bin"
       CMAKE_INSTALL_PREFIX: "/usr/local"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/jakub/workspace/zephyr/cmake/compiler/gcc/target.cmake:8 (find_program)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/FindTargetTools.cmake:129 (include)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/kernel.cmake:68 (find_package)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/zephyr_default.cmake:133 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:57 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:88 (include_boilerplate)"
+      - "CMakeLists.txt:3 (find_package)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    candidate_directories:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/"
+    found: "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "/home/jakub/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr"
+      ENV{PATH}:
+        - "/home/jakub/workspace/.venv/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/jakub/workspace/zephyr/cmake/compiler/gcc/target.cmake:8 (find_program)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/FindTargetTools.cmake:129 (include)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/kernel.cmake:68 (find_package)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/zephyr_default.cmake:133 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:57 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:88 (include_boilerplate)"
+      - "CMakeLists.txt:3 (find_package)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    candidate_directories:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/"
+    found: "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "/home/jakub/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr"
+      ENV{PATH}:
+        - "/home/jakub/workspace/.venv/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/jakub/workspace/zephyr/cmake/compiler/gcc/target.cmake:8 (find_program)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/FindTargetTools.cmake:129 (include)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/kernel.cmake:68 (find_package)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/zephyr_default.cmake:133 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:57 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:88 (include_boilerplate)"
+      - "CMakeLists.txt:3 (find_package)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    candidate_directories:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/"
+    found: "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "/home/jakub/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr"
+      ENV{PATH}:
+        - "/home/jakub/workspace/.venv/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/jakub/workspace/zephyr/cmake/compiler/gcc/target.cmake:8 (find_program)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/FindTargetTools.cmake:129 (include)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/kernel.cmake:68 (find_package)"
+      - "/home/jakub/workspace/zephyr/cmake/modules/zephyr_default.cmake:133 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:57 (include)"
+      - "/home/jakub/workspace/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:88 (include_boilerplate)"
+      - "CMakeLists.txt:3 (find_package)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    candidate_directories:
+      - "/home/jakub/zephyr-sdk-1.0.1/gnu/"
+    found: "/home/jakub/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gcc"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "/home/jakub/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr"
+      ENV{PATH}:
+        - "/home/jakub/workspace/.venv/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+...

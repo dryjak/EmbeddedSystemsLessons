@@ -242,6 +242,17 @@
     ]
   ],
   [
+    "CONFIG_DT_HAS_PWM_BUZZER_ENABLED",
+    "n",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/jakub/workspace/LearningZephyr/Lab5/build/Kconfig/Kconfig.dts",
+      11243
+    ]
+  ],
+  [
     "CONFIG_DT_HAS_PWM_SERVO_ENABLED",
     "n",
     "bool",
@@ -6518,9 +6529,34 @@
     "CONFIG_BUZZER",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "assign",
+    [
+      "/home/jakub/workspace/LearningZephyr/Lab5/prj.conf",
+      6
+    ]
+  ],
+  [
+    "CONFIG_BUZZER_INIT_PRIORITY",
+    "y",
+    "int",
+    "90",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/buzzer/Kconfig",
+      18
+    ]
+  ],
+  [
+    "CONFIG_BUZZER_PWM",
+    "y",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/jakub/workspace/zephyr/drivers/buzzer/Kconfig.pwm",
+      6
+    ]
   ],
   [
     "CONFIG_CAN",
@@ -7209,10 +7245,9 @@
     "y",
     "bool",
     "y",
-    "assign",
+    "select",
     [
-      "/home/jakub/workspace/LearningZephyr/Lab5/prj.conf",
-      3
+      "BUZZER_PWM && DT_HAS_PWM_BUZZER_ENABLED && BUZZER"
     ]
   ],
   [
@@ -9845,6 +9880,16 @@
     [
       "/home/jakub/workspace/zephyr/Kconfig.zephyr",
       1035
+    ]
+  ],
+  [
+    "CONFIG_EXPERIMENTAL",
+    "n",
+    "bool",
+    "y",
+    "select",
+    [
+      "BUZZER"
     ]
   ],
   [

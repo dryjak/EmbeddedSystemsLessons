@@ -5,12 +5,22 @@
 #include <zephyr/device.h>
 #include <zephyr/drivers/pwm.h>
 #include <zephyr/sys/printk.h>
+#include <zephyr/drivers/buzzer.h>
 
 #define FAN_ACTUATOR_NODE  DT_ALIAS(fancontrol)
 #define SERVO_NODE         DT_NODELABEL(servo)
 
 #define SERVO_MIN_PULSE_NS DT_PROP(SERVO_NODE, min_pulse)
 #define SERVO_MAX_PULSE_NS DT_PROP(SERVO_NODE, max_pulse)
+#define RED_LED_NODE DT_ALIAS(redled)
+#define BUZZER_NODE DT_ALIAS(buzzer0)
+
+#define TONE_C5_HZ 523U
+#define TONE_E5_HZ 659U
+#define TONE_G5_HZ 784U
+
+static const struct gpio_dt_spec led_red = GPIO_DT_SPEC_GET(RED_LED_NODE, gpios);
+static const struct device  *buzzer       = DEVICE_DT_GET(BUZZER_NODE);
 
 static const struct gpio_dt_spec fan_actuator = GPIO_DT_SPEC_GET(FAN_ACTUATOR_NODE, gpios);
 static const struct pwm_dt_spec  servo        = PWM_DT_SPEC_GET(SERVO_NODE);
@@ -50,6 +60,22 @@ int actuators_init(void)
         return -ENODEV;
     }
 
+    if (!device_is_ready(buzzer)) {
+        printk("ERROR: Buzzer PWM device not ready\n");
+        return -ENODEV;
+    }
+    ret = buzzer_set_volume(buzzer, 50);
+    if (ret < 0)
+        {
+            printk("ERROR: Buzzer GPIO set failed (err %d)\n", ret);
+            return ret;
+        }
+
+    if (!gpio_is_ready_dt(&led_red)) {
+        printk("Red LED device not ready\n");
+        return -ENODEV;
+    }
+
     ret = gpio_pin_configure_dt(&fan_actuator, GPIO_OUTPUT_INACTIVE);
     if (ret < 0) {
         printk("ERROR: Fan GPIO configure failed (err %d)\n", ret);
@@ -62,12 +88,18 @@ int actuators_init(void)
         return ret;
     }
 
+    ret = gpio_pin_configure_dt(&led_red, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) {
+        printk("ERROR: LED GPIO configure failed (err %d)\n", ret);
+        return ret;
+    }
+
     //check timer once
     uint64_t cycles_per_sec = 0;
 
     ret = pwm_get_cycles_per_sec(servo.dev, servo.channel, &cycles_per_sec);
     if (ret < 0) {
-        printk("ERROR: Failed to get PWM clock (err %d)\n", ret);
+        //printk("ERROR: Failed to get PWM clock (err %d)\n", ret);
         return ret;
     }
 
@@ -78,14 +110,14 @@ int actuators_init(void)
 void window_open(void)
 {
     if (servo_set_pulse(SERVO_MAX_PULSE_NS) == 0) {
-        printk("Window OPEN (pulse: %u ns)\n", current_pulse_ns);
+        //printk("Window OPEN (pulse: %u ns)\n", current_pulse_ns);
     }
 }
 
 void window_close(void)
 {
     if (servo_set_pulse(SERVO_MIN_PULSE_NS) == 0) {
-        printk("Window CLOSED (pulse: %u ns)\n", current_pulse_ns);
+        //printk("Window CLOSED (pulse: %u ns)\n", current_pulse_ns);
     }
 }
 
@@ -97,6 +129,37 @@ void fan_set(bool on)
         return;
     }
 
-    printk("Fan %s\n", on ? "ON" : "OFF");
+    //printk("Fan %s\n", on ? "ON" : "OFF");
 }
 
+void buzzer_set(bool on)
+{
+    int ret = gpio_pin_set_dt(&led_red, on ? 1 : 0);
+    if (ret < 0) {
+        printk("ERROR: Buzzer GPIO set failed (err %d)\n", ret);
+        return;
+    }
+
+}
+
+void buzzer_pwm_set(bool on)
+{
+    if (on)
+    {
+        int ret = 		buzzer_tone(buzzer, TONE_C5_HZ, BUZZER_DURATION_FOREVER);
+        if (ret < 0)
+        {
+            printk("ERROR: Buzzer GPIO set failed (err %d)\n", ret);
+            return;
+        }
+    }
+    else
+    {
+        int ret = buzzer_stop(buzzer);
+        if (ret < 0)
+        {
+            printk("ERROR: Buzzer GPIO set failed (err %d)\n", ret);
+            return;
+        }
+    }
+}

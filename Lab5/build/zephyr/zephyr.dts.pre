@@ -1046,6 +1046,7 @@
         windowservo = &servo;
         my-adc = &adc0;
         my-adc-channel = &adc0_ch6;
+        buzzer0 = &buzzer;
     };
 
     leds {
@@ -1104,6 +1105,10 @@
         min-pulse = <((1000) * 1000UL)>;
         max-pulse = <((2000) * 1000UL)>;
     };
+    buzzer: buzzer1{
+        compatible = "pwm-buzzer";
+        pwms = <&mcpwm1 0 (((((1UL) * 1000UL) * 1000UL) * 1000UL) / (2700)) (0 << 0)>;
+    };
 
 
 };
@@ -1119,12 +1124,29 @@
  };
 };
 
+&pinctrl{
+    mcpwm1_buzzer: mcpwm1_buzzer{
+        group1{
+            pinmux = <(((14 & 0x3FU) << 0U) | ((0x1FFU & 0x1FFU) << 6U) | ((108 & 0x1FFU) << 15U))>;
+            output-enable;
+        };
+    };
+};
+
+&mcpwm1 {
+    pinctrl-0 = <&mcpwm1_buzzer>;
+    pinctrl-names = "default";
+    prescale = <0>;
+    prescale-timer0 = <159>;
+    status = "okay";
+};
+
 &mcpwm0 {
-        pinctrl-0 = <&mcpwm0_servo>;
-        pinctrl-names = "default";
-        prescale = <0>;
-        prescale-timer0 = <255>;
-        status = "okay";
+    pinctrl-0 = <&mcpwm0_servo>;
+    pinctrl-names = "default";
+    prescale = <0>;
+    prescale-timer0 = <255>;
+    status = "okay";
 };
 
 

@@ -69,3 +69,4 @@
 /home/jakub/workspace/zephyr/dts/bindings/input/gpio-keys.yaml
 /home/jakub/workspace/zephyr/dts/bindings/led/gpio-leds.yaml
 /home/jakub/workspace/LearningZephyr/Lab5/dts/bindings/pwm-servo.yaml
+/home/jakub/workspace/zephyr/dts/bindings/buzzer/pwm-buzzer.yaml

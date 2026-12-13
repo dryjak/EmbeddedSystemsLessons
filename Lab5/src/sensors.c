@@ -73,7 +73,7 @@ int steam_sensor_read_raw(AnalogSensor_t *AnalogData)
 
 bool steam_sensor_water_detected(AnalogSensor_t *AnalogData)
 {
-    if (AnalogData->val_mv > 500) //threshold for water detection
+    if (AnalogData->val_mv > rain_threshold) //threshold for water detection
     {
         return true;
     }
